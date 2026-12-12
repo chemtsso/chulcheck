@@ -322,8 +322,8 @@
         <div class="scroll" id="book-scroll"><div id="book-table"></div></div>
         <div class="rot">← 옆으로 밀면 다른 날짜가 보여요 · 칸을 누르면 그 날 출결을 고칠 수 있어요</div>
         <div class="book-legend">
-          사유 <b>질</b>질병 · <b>인</b>인정 · <b>무</b>미인정 &nbsp;|&nbsp; 출결 <b>결</b>결석 · <b>지</b>지각 · <b>조</b>조퇴 · <b>과</b>결과<br>
-          <span class="mk s-결석">질결</span><span class="mk s-지각">무지<sup>3</sup></span><span class="mk s-조퇴">질조<sup>5</sup></span><span class="mk s-결과">인과<sup>2</sup></span><span class="mk s-체험">체험</span>
+          사유 <b>병</b>질병 · <b>인</b>인정 · <b>무</b>미인정 &nbsp;|&nbsp; 출결 <b>결</b>결석 · <b>지</b>지각 · <b>조</b>조퇴 · <b>과</b>결과<br>
+          <span class="mk s-결석">병결</span><span class="mk s-지각">무지<sup>3</sup></span><span class="mk s-조퇴">병조<sup>5</sup></span><span class="mk s-결과">인과<sup>2</sup></span><span class="mk s-체험">체험</span>
           &nbsp;작은 숫자 = 교시 · <span style="color:#3a9a55">✓</span> = 서류 제출 · 빗금 = 휴일
         </div>
       </div>
@@ -661,7 +661,7 @@
   }
 
   /* ===================== 📖 출석부 ===================== */
-  const RS = { 질병: '질', 인정: '인', 무단: '무' };
+  const RS = { 질병: '병', 인정: '인', 무단: '무' };
   const SS = { 결석: '결', 지각: '지', 조퇴: '조', 결과: '과' };
   function markHTML(r) {
     if (!r || !r.status) return '';
