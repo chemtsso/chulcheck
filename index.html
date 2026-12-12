@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#ffb7b2">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>출첵 요정</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <!-- 📱 자동 출첵 요정 설치형 어플 v2.8 · ⓒ 2026 Developed by chemtsso -->
+  <style>
+    :root {
+      --pink: #ffb7b2; --pink-deep: #ff8a8c; --pink-soft: #ffe5ec; --cream: #fffdf5;
+      --c-abs: #ffd1d1; --c-late: #fff5b1; --c-leave: #d1f2d3; --c-res: #e2d1f9; --c-trip: #cfe6ff;
+      --nav-h: 64px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: 'Jua', sans-serif; background: var(--cream); color: #555;
+           min-height: 100vh; padding-bottom: calc(var(--nav-h) + 12px); }
+    button, select, input, textarea { font-family: 'Jua', sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 12px; }
+
+    /* ── 상단 ── */
+    .top { position: sticky; top: 0; z-index: 50; background: var(--pink); color: white;
+           padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+           box-shadow: 0 2px 10px rgba(255,138,140,.25); }
+    .top h1 { margin: 0; font-size: 20px; font-weight: normal; letter-spacing: .5px; }
+    .top .acts { display: flex; gap: 6px; }
+    .top a, .top button { background: rgba(255,255,255,.28); color: white; border: none; border-radius: 12px;
+           padding: 6px 10px; font-size: 13px; text-decoration: none; cursor: pointer; }
+
+    /* ── 하단 탭 ── */
+    .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; height: var(--nav-h);
+           background: white; border-top: 3px solid var(--pink-soft); display: flex;
+           padding-bottom: env(safe-area-inset-bottom); }
+    .nav button { flex: 1; border: none; background: none; color: #b9a5a8; font-size: 12px;
+           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+           position: relative; cursor: pointer; }
+    .nav button .ic { font-size: 21px; filter: grayscale(.7); opacity: .75; }
+    .nav button.on { color: var(--pink-deep); }
+    .nav button.on .ic { filter: none; opacity: 1; }
+    .badge { position: absolute; top: 6px; left: 54%; background: #ff6b6b; color: white; border-radius: 10px;
+             min-width: 18px; height: 18px; line-height: 18px; font-size: 11px; padding: 0 4px; text-align: center; }
+
+    .view { display: none; padding-top: 12px; }
+    .view.on { display: block; }
+
+    /* ── 공통 카드 ── */
+    .card { background: white; border: 2px dashed var(--pink-soft); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 10px; font-size: 16px; font-weight: normal; color: #7a6a6a; }
+    .hint { font-size: 13px; color: #aaa; line-height: 1.5; margin: 6px 2px; }
+    .empty { text-align: center; color: #bbb; padding: 26px 0; }
+    .sec-title { font-size: 15px; color: #7a6a6a; margin: 18px 2px 8px; }
+    .btn { padding: 10px 14px; border-radius: 12px; border: 2px solid var(--pink); background: white;
+           color: var(--pink-deep); font-size: 15px; cursor: pointer; }
+    .btn.primary { background: var(--pink); color: white; }
+    .btn.sm { padding: 6px 10px; font-size: 13px; border-radius: 10px; }
+    .btn:disabled { opacity: .6; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .grow { flex: 1; }
+    select, input[type="date"], input[type="text"], input[type="password"], textarea {
+      padding: 9px 10px; border-radius: 10px; border: 2px solid #ffd1d1; font-size: 15px; color: #555;
+      background: white; outline: none; width: 100%; }
+    select:focus, input:focus, textarea:focus { border-color: var(--pink-deep); }
+    .field label { display: block; font-size: 12px; color: #aaa; margin: 0 0 4px 2px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid2 .full { grid-column: 1 / -1; }
+    .lv-ok { color: #4c9a5a; } .lv-warn { color: #e08a00; } .lv-bad { color: #e05555; } .lv-wait { color: #8a93a5; }
+    .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+    .seg button { flex: 1 1 0; min-width: 52px; font-size: 14px; padding: 8px 4px; border: 2px solid #ffd1d1;
+                  border-radius: 10px; background: white; color: #999; cursor: pointer; }
+    .seg button.on { background: var(--pink); border-color: var(--pink); color: white; }
+    .seg button:disabled { opacity: .35; text-decoration: line-through; }
+    .chk { font-size: 14px; color: var(--pink-deep); background: #fff0f5; padding: 7px 10px; border-radius: 10px;
+           display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+    .chk input { width: 18px; height: 18px; accent-color: var(--pink-deep); }
+
+    /* ── 달력 ── */
+    .mhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .mhead .t { font-size: 24px; color: var(--pink-deep); }
+    .mhead .nb { display: flex; gap: 6px; }
+    .cal { background: white; border-radius: 18px; border: 3px solid var(--pink-soft); padding: 8px;
+           box-shadow: 0 6px 18px rgba(255,183,178,.22); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .cal-grid .wd { text-align: center; font-size: 12px; color: #bbb; padding: 4px 0; }
+    .cal-grid .wd.sun { color: #ff8a8c; } .cal-grid .wd.sat { color: #8ab4ff; }
+    .day { min-height: 64px; border-radius: 10px; padding: 4px; cursor: pointer; background: #fffefb;
+           border: 2px solid transparent; position: relative; overflow: hidden; }
+    .day .n { font-size: 14px; color: #777; }
+    .day.sun .n, .day.hol .n { color: #ff6b6b; } .day.sat .n { color: #6f9cf0; }
+    .day.today { background: #fff0f5; }
+    .day.sel { border-color: var(--pink-deep); }
+    .day .hn { font-size: 9px; color: #ff8a8c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .day .dots { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 3px; }
+    .day .dot { font-size: 10px; border-radius: 6px; padding: 0 4px; color: #4a4a4a; line-height: 15px; }
+    .day .more { font-size: 10px; color: #aaa; }
+    .blank { min-height: 64px; }
+    .legend { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: #999; margin: 10px 2px; }
+    .legend span i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 3px; vertical-align: -1px; }
+    .rec { display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-top: 1px solid #f6eef0; cursor: pointer; }
+    .rec:first-child { border-top: none; }
+    .rec .pill { font-size: 12px; border-radius: 8px; padding: 3px 8px; color: #4a4a4a; white-space: nowrap; }
+    .rec .nm { min-width: 70px; } .rec .no { color: #c7b9bd; font-size: 12px; margin-right: 2px; }
+    .rec .tag { font-size: 12px; color: #999; }
+
+    /* ── 출석부 (종이) ── */
+    .book { background: #fffef8; border: 2px solid #e8d8c8; border-radius: 6px 16px 16px 6px; padding: 14px 10px 12px;
+            box-shadow: 4px 6px 0 #f3e6d8, 0 6px 18px rgba(160,120,90,.15); position: relative; }
+    .book::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+                    background: repeating-linear-gradient(#ffb7b2 0 8px, #ff8a8c 8px 10px); border-radius: 6px 0 0 6px; opacity: .55; }
+    .book-title { text-align: center; margin: 0 0 4px; }
+    .book-title .big { font-size: 26px; letter-spacing: 10px; color: #6b5a52; }
+    .book-title .sub { font-size: 13px; color: #b09a8c; margin-top: 2px; }
+    .book-nav { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 10px 8px; }
+    .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-left: 12px; border: 1.5px solid #8c7b70; }
+    table.paper { border-collapse: collapse; font-size: 12px; color: #5b4a42; background: #fffef8; table-layout: fixed; }
+    table.paper th, table.paper td { border: 1px solid #e3d3c4; text-align: center; padding: 0; height: 32px; white-space: nowrap; overflow: hidden; }
+    table.paper tbody tr:nth-child(5n) td { border-bottom: 1.5px solid #c9a99a; }
+    table.paper thead th { background: #fbf1e6; font-weight: normal; font-size: 11px; line-height: 1.15; padding: 3px 0; height: auto; }
+    table.paper thead th.sun-like { color: #ff6b6b; }
+    table.paper .c-no { width: 28px; min-width: 28px; position: sticky; left: 0; background: #fbf1e6; z-index: 2; box-shadow: -3px 0 0 #fbf1e6; }
+    table.paper .c-nm { width: 58px; min-width: 58px; position: sticky; left: 27px; box-shadow: -2px 0 0 #fffaf2; background: #fffaf2; z-index: 2;
+                        border-right: 2px solid #c9a99a; font-size: 13px; }
+    table.paper thead .c-no, table.paper thead .c-nm { z-index: 3; }
+    table.paper td.d { width: 40px; min-width: 40px; max-width: 40px; cursor: pointer; position: relative; }
+    table.paper td.d.today, table.paper th.today { background: rgba(255,183,178,.18); }
+    table.paper td.hol, table.paper th.hol { background: repeating-linear-gradient(45deg, #f6efe8 0 4px, #fffef8 4px 8px); color: #c4a; }
+    table.paper td.sum { width: 26px; min-width: 26px; background: #fbf6ee; font-size: 13px; }
+    table.paper td.sum.first, table.paper th.sum.first { border-left: 2px solid #c9a99a; }
+    table.paper tfoot td { background: #fbf1e6; font-size: 12px; height: 26px; }
+    .mk { font-family: 'Nanum Pen Script', cursive; font-size: 19px; white-space: nowrap; line-height: 1; display: inline-block; transform: rotate(-4deg); }
+    .mk sup { font-size: 12px; margin-left: 1px; }
+    .mk .ok { font-size: 13px; color: #3a9a55; margin-left: 1px; }
+    .mk.s-결석 { color: #d84545; } .mk.s-지각 { color: #d88a00; } .mk.s-조퇴 { color: #2f9a58; }
+    .mk.s-결과 { color: #8a5ad8; } .mk.s-체험 { color: #3a78d8; }
+    .holmark { font-size: 10px; color: #c09; writing-mode: vertical-rl; letter-spacing: -1px; }
+    .book-legend { font-size: 12px; color: #a08c80; line-height: 1.7; margin: 10px 2px 0 10px; }
+    .book-legend .mk { font-size: 17px; margin: 0 2px; }
+    .rot { font-size: 12px; color: #b09a8c; margin: 6px 0 0 10px; }
+
+    /* ── 바텀시트 ── */
+    .sheet-back { position: fixed; inset: 0; background: rgba(90,70,75,.38); z-index: 200; display: none; }
+    .sheet-back.open { display: block; }
+    .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 210; background: var(--cream);
+             border-radius: 22px 22px 0 0; max-height: 92vh; display: flex; flex-direction: column;
+             transform: translateY(105%); transition: transform .32s cubic-bezier(.25,.8,.25,1);
+             max-width: 760px; margin: 0 auto; }
+    .sheet:not(.open) { visibility: hidden; transition: transform .32s, visibility 0s .32s; }
+    .sheet.open { transform: translateY(0); }
+    .sheet-head { background: var(--pink); color: white; border-radius: 22px 22px 0 0; padding: 14px 16px;
+                  display: flex; align-items: center; justify-content: space-between; }
+    .sheet-head h2 { margin: 0; font-size: 20px; font-weight: normal; }
+    .x { background: rgba(255,255,255,.3); border: none; color: white; width: 34px; height: 34px; border-radius: 50%;
+         font-size: 18px; cursor: pointer; }
+    .sheet-body { overflow-y: auto; padding: 12px; flex: 1; }
+    .sheet-foot { padding: 12px; background: var(--pink); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .save { width: 100%; padding: 14px; background: white; color: var(--pink-deep); border: none; border-radius: 14px;
+            font-size: 19px; cursor: pointer; }
+    .save:disabled { opacity: .7; }
+
+    .stu { background: white; border-radius: 14px; border: 2px dashed var(--pink-soft); padding: 10px; margin-bottom: 8px; }
+    .stu.has { border-style: solid; border-color: #ffc9c4; }
+    .stu.focus { box-shadow: 0 0 0 3px var(--pink-deep); }
+    .stu .h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+    .stu .nm { font-size: 16px; color: #444; }
+    .stu .sub { margin-top: 7px; }
+    .used-chip { font-size: 11px; padding: 3px 7px; border-radius: 8px; background: #fff0f5; color: #ff6b6b; border: 1px solid #ffd1d1; }
+    .trip-lock { font-size: 12px; color: #4a7cc0; background: #eaf2ff; padding: 3px 8px; border-radius: 8px; }
+    .filter { display: flex; gap: 6px; margin-bottom: 10px; }
+    .filter button { flex: 1; }
+
+    /* ── 체험학습 ── */
+    .use-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 10px; }
+    .use-cell { border: 2px solid #f1e7ea; border-radius: 11px; padding: 6px 8px; background: #fffdfd; }
+    .use-cell .nm { font-size: 14px; } .use-cell .nm small { color: #c7b9bd; font-size: 11px; margin-right: 3px; }
+    .use-cell .dy { font-size: 12px; color: #999; margin-top: 2px; }
+    .use-cell .bar { height: 5px; border-radius: 3px; background: #f1e7ea; margin-top: 5px; overflow: hidden; }
+    .use-cell .bar i { display: block; height: 100%; background: var(--pink); }
+    .use-cell.warn { border-color: #ffd9a8; background: #fffaf2; } .use-cell.warn .bar i { background: #f0ad4e; } .use-cell.warn .dy { color: #e08a00; }
+    .use-cell.over { border-color: #ffc9c9; background: #fff5f5; } .use-cell.over .bar i { background: #e05555; } .use-cell.over .dy { color: #e05555; }
+    .use-cell.zero { opacity: .5; }
+    .tcard { background: white; border: 2px solid var(--pink-soft); border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+    .tcard .top2 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .tcard .who { font-size: 17px; color: #444; } .tcard .who small { color: #bbb; font-size: 12px; margin-left: 4px; }
+    .tcard .meta { font-size: 13px; color: #aaa; margin-top: 3px; }
+    .tcard .st { font-size: 13px; margin-top: 5px; line-height: 1.5; }
+    .fold { cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; }
+
+    /* ── 서류 / 문자 ── */
+    .doc-group h3 .cnt { font-size: 12px; color: #ff6b6b; background: #fff0f5; border: 1px solid #ffd1d1; border-radius: 8px; padding: 2px 7px; margin-left: 6px; }
+    .doc-row { padding: 9px 0; border-top: 1px solid #f6eef0; font-size: 14px; }
+    .doc-row:first-of-type { border-top: none; }
+    .doc-row .d { color: #888; margin-right: 6px; }
+    .doc-row .row { margin-top: 6px; }
+    .rtabs { display: flex; gap: 4px; background: #fff0f5; padding: 4px; border-radius: 14px; margin-bottom: 12px; position: sticky; top: 58px; z-index: 20; }
+    .rtabs button { flex: 1; font-size: 14px; padding: 9px 2px; border: none; border-radius: 10px; background: transparent; color: #a98f93; cursor: pointer; }
+    .rtabs button.on { background: white; color: var(--pink-deep); box-shadow: 0 2px 4px rgba(0,0,0,.06); }
+    .due-card { background: var(--pink); color: white; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+    .due-card .eyebrow { font-size: 12px; opacity: .9; } .due-card .big { font-size: 23px; margin: 4px 0; }
+    .due-card .left { font-size: 13px; }
+    .daychips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 9px; }
+    .daychip { background: rgba(255,255,255,.22); border-radius: 9px; padding: 4px 8px; font-size: 12px; text-align: center; line-height: 1.35; }
+    .daychip.last { background: white; color: var(--pink-deep); }
+    .daychip b { display: block; font-size: 10px; opacity: .85; font-weight: normal; }
+    .skip-note { font-size: 12px; opacity: .9; margin-top: 8px; }
+    .msg-out { white-space: pre-wrap; background: var(--cream); border: 2px solid #ffd1d1; border-radius: 12px;
+               padding: 12px 13px; font-size: 14px; line-height: 1.65; color: #555; min-height: 70px; user-select: text; -webkit-user-select: text; }
+    .sumgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .sumbox { background: white; border: 2px solid var(--pink-soft); border-radius: 12px; padding: 8px; text-align: center; }
+    .sumbox b { display: block; font-size: 21px; color: #555; } .sumbox span { font-size: 11px; color: #aaa; }
+    .sumbox.hot b { color: #e05555; }
+    .titem { background: white; border: 2px solid var(--pink-soft); border-left: 5px solid var(--pink-soft); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
+    .titem.s-over, .titem.s-urgent { border-left-color: #e05555; } .titem.s-due { border-left-color: var(--pink); } .titem.s-done { opacity: .62; }
+    .titem .who { font-size: 16px; color: #444; } .titem .who .no { font-size: 12px; color: #bbb; margin-right: 4px; }
+    .tchip { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f3f3f3; color: #999; }
+    .s-over .tchip, .s-urgent .tchip { background: #ffe9e9; color: #e05555; }
+    .s-due .tchip, .s-ongoing .tchip { background: #fff0f5; color: var(--pink-deep); }
+    .s-done .tchip { background: #eaf7ea; color: #4c9a5a; }
+    .titem .meta { font-size: 13px; color: #aaa; margin-top: 3px; } .titem .due { font-size: 13px; color: #666; margin-top: 3px; }
+    .s-over .due b, .s-urgent .due b { color: #e05555; }
+    .warnbox { background: #fff6ec; border: 2px solid #ffd9b0; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 13px; color: #a86b22; }
+    table.list { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; font-size: 13px; }
+    table.list th { background: var(--pink-soft); padding: 8px 4px; font-weight: normal; color: #7a6a6a; }
+    table.list td { padding: 8px 4px; text-align: center; border-top: 1px solid #f6eef0; }
+
+    /* ── 알림 ── */
+    .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 18px); transform: translateX(-50%) translateY(20px);
+             background: #5b4a52; color: white; padding: 10px 16px; border-radius: 14px; font-size: 14px; z-index: 400;
+             opacity: 0; transition: all .25s; pointer-events: none; max-width: 90vw; white-space: pre-line; text-align: center; }
+    .toast.on { opacity: .95; transform: translateX(-50%) translateY(0); }
+    .dlg-back { position: fixed; inset: 0; background: rgba(90,70,75,.4); z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .dlg-back.open { display: flex; }
+    .dlg { background: white; border-radius: 18px; border: 3px solid var(--pink); width: 100%; max-width: 420px; padding: 18px; }
+    .dlg .msg { white-space: pre-line; font-size: 15px; line-height: 1.6; color: #555; max-height: 60vh; overflow-y: auto; }
+    .dlg .row { justify-content: flex-end; margin-top: 14px; }
+    .loading { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: white; color: var(--pink-deep);
+               border: 2px solid var(--pink); border-radius: 20px; padding: 6px 14px; font-size: 13px; z-index: 70; display: none; }
+    .loading.on { display: block; }
+    .copyright-mark { text-align: center; padding: 16px 0 6px; font-size: 12px; color: var(--pink); opacity: .85; }
+    .splash { text-align: center; padding: 80px 20px; color: var(--pink-deep); font-size: 18px; }
+    .setup { max-width: 460px; margin: 30px auto; display: none; }
+    .setup.on { display: block; }
+    .setup .logo { text-align: center; font-size: 54px; margin-bottom: 4px; }
+    .setup h2 { text-align: center; font-size: 24px; font-weight: normal; color: var(--pink-deep); margin: 0 0 6px; }
+    .setup .err { color: #e05555; font-size: 14px; min-height: 20px; margin-top: 8px; text-align: center; white-space: pre-line; }
+    .setup input { font-size: 16px; }
+    .pinbox { letter-spacing: 8px; text-align: center; font-size: 22px !important; }
+  </style>
+</head>
+<body>
+
+  <div class="top">
+    <h1>✨ 출첵 요정</h1>
+    <div class="acts">
+      <button onclick="refreshAll()">↻</button>
+      <a id="sheet-link" href="#" target="_blank" rel="noopener">📊 시트</a>
+      <button onclick="openSetup(true)">🔒</button>
+    </div>
+  </div>
+  <div id="loading" class="loading">불러오는 중…</div>
+
+  <div class="wrap">
+    <div id="splash" class="splash">출첵 요정을 깨우는 중… ✨</div>
+
+    <!-- 🔒 처음 연결 / PIN 입력 -->
+    <section class="setup" id="setup">
+      <div class="logo">✨</div>
+      <h2>자동 출첵 요정</h2>
+      <div class="card">
+        <div class="field" id="url-field"><label>연결 주소 (Apps Script 웹앱 주소, …/exec)</label>
+          <input type="text" id="cfg-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field" style="margin-top:12px"><label>PIN</label>
+          <input type="password" id="cfg-pin" class="pinbox" inputmode="numeric" autocomplete="off" placeholder="••••••"></div>
+        <button class="btn primary" style="width:100%;margin-top:14px" id="cfg-go" onclick="saveSetup()">연결하기</button>
+        <div class="err" id="cfg-err"></div>
+        <div class="hint">주소와 PIN은 이 휴대폰에만 저장됩니다. 학생 정보는 구글 시트에만 있어요.</div>
+        <div class="row" id="cfg-extra" style="justify-content:space-between;margin-top:8px;display:none">
+          <button class="btn sm" onclick="closeSetup()">취소</button>
+          <button class="btn sm" onclick="forgetSetup()">이 휴대폰에서 연결 지우기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📅 달력 -->
+    <section class="view" id="v-cal">
+      <div class="mhead">
+        <div class="t" id="cal-title"></div>
+        <div class="nb">
+          <button class="btn sm" onclick="moveMonth(-1)">‹</button>
+          <button class="btn sm" onclick="goToday()">오늘</button>
+          <button class="btn sm" onclick="moveMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal"><div class="cal-grid" id="cal-grid"></div></div>
+      <div class="legend">
+        <span><i style="background:var(--c-abs)"></i>결석</span><span><i style="background:var(--c-late)"></i>지각</span>
+        <span><i style="background:var(--c-leave)"></i>조퇴</span><span><i style="background:var(--c-res)"></i>결과</span>
+        <span><i style="background:var(--c-trip)"></i>체험</span>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <h3 id="day-title" style="margin:0"></h3>
+          <button class="btn primary sm" onclick="openDay(S.sel)">✏️ 출결 입력</button>
+        </div>
+        <div id="day-recs"></div>
+      </div>
+      <button class="btn" style="width:100%" onclick="openUsage()">📋 이 달 월 1회 현황</button>
+    </section>
+
+    <!-- 📖 출석부 -->
+    <section class="view" id="v-book">
+      <div class="book">
+        <div class="book-title"><div class="big">출석부</div><div class="sub" id="book-sub"></div></div>
+        <div class="book-nav">
+          <button class="btn sm" onclick="moveMonth(-1)">‹ 지난 달</button>
+          <button class="btn sm" onclick="goToday()">이번 달</button>
+          <button class="btn sm" onclick="moveMonth(1)">다음 달 ›</button>
+        </div>
+        <div class="scroll" id="book-scroll"><div id="book-table"></div></div>
+        <div class="rot">← 옆으로 밀면 다른 날짜가 보여요 · 칸을 누르면 그 날 출결을 고칠 수 있어요</div>
+        <div class="book-legend">
+          사유 <b>질</b>질병 · <b>인</b>인정 · <b>무</b>미인정 &nbsp;|&nbsp; 출결 <b>결</b>결석 · <b>지</b>지각 · <b>조</b>조퇴 · <b>과</b>결과<br>
+          <span class="mk s-결석">질결</span><span class="mk s-지각">무지<sup>3</sup></span><span class="mk s-조퇴">질조<sup>5</sup></span><span class="mk s-결과">인과<sup>2</sup></span><span class="mk s-체험">체험</span>
+          &nbsp;작은 숫자 = 교시 · <span style="color:#3a9a55">✓</span> = 서류 제출 · 빗금 = 휴일
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧳 체험학습 -->
+    <section class="view" id="v-trip">
+      <div class="card">
+        <h3 id="trip-form-title">🧳 체험학습 등록</h3>
+        <div class="grid2">
+          <div class="field full"><label>학생</label><select id="trip-name" onchange="updateDueHint()"></select></div>
+          <div class="field"><label>시작일</label><input type="date" id="trip-start" onchange="updateDueHint()"></div>
+          <div class="field"><label>종료일</label><input type="date" id="trip-end" onchange="updateDueHint()"></div>
+          <div class="field full"><label>사유 / 장소</label><input type="text" id="trip-purpose" placeholder="예) 가족여행 - 제주"></div>
+          <div class="field"><label>계획서 제출일</label><input type="date" id="trip-plan"></div>
+          <div class="field"><label>보고서 제출일</label><input type="date" id="trip-report"></div>
+        </div>
+        <div id="due-hint" class="hint">기간을 입력하면 서류 기한을 계산해 드려요.</div>
+        <input type="hidden" id="trip-id">
+        <div class="row" style="justify-content:flex-end">
+          <button class="btn" onclick="resetTripForm()">새로 입력</button>
+          <button class="btn primary" id="trip-save-btn" onclick="submitTrip()">체험학습 저장</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="fold" onclick="toggleUsage()">
+          <span>📊 올해 체험학습 사용일수 <span class="hint" id="use-sum" style="margin:0"></span></span>
+          <span id="use-arrow" style="color:#bbb">▾</span>
+        </div>
+        <div class="use-grid" id="use-grid" style="display:none"></div>
+      </div>
+      <div class="hint">계획서는 시작일 <b>3수업일 전</b>까지, 보고서는 <b>종료일 포함 5수업일 이내</b>. 주말·공휴일은 빠지며, 저장하면 기간 내 수업일이 인정결석(체험)으로 자동 기록됩니다.</div>
+      <div id="trip-list"></div>
+    </section>
+
+    <!-- 📄 서류 -->
+    <section class="view" id="v-doc">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <div class="sec-title" style="margin:0">📄 증빙서류 미제출 현황</div>
+        <button class="btn sm" onclick="loadDocs()">↻ 다시 훑기</button>
+      </div>
+      <div class="hint">질병·인정 사유인데 서류 제출 표시가 없는 건입니다. <b>서류 받음</b>을 누르면 시트에 바로 반영됩니다. 미인정(무단)은 서류가 필요 없어 빠지고, 체험학습은 계획서·보고서로 따로 봅니다.</div>
+      <div id="doc-body"><div class="empty">탭을 열면 전체 기록을 훑어 모읍니다.</div></div>
+    </section>
+
+    <!-- ✉️ 학부모 문자 -->
+    <section class="view" id="v-msg">
+      <div class="rtabs" id="rtabs">
+        <button data-m="att" onclick="setReplyTab('att')">출결신고서</button>
+        <button data-m="trip" onclick="setReplyTab('trip')">체험학습</button>
+        <button data-m="check" onclick="setReplyTab('check')">보고서 체크</button>
+        <button data-m="set" onclick="setReplyTab('set')">설정</button>
+      </div>
+      <div id="reply-body"><div class="empty">불러오는 중…</div></div>
+    </section>
+
+    <div class="copyright-mark">ⓒ 2026 Developed by chemtsso - 자동 출첵 요정</div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <button data-v="cal" onclick="go('cal')"><span class="ic">📅</span>달력</button>
+    <button data-v="book" onclick="go('book')"><span class="ic">📖</span>출석부</button>
+    <button data-v="trip" onclick="go('trip')"><span class="ic">🧳</span>체험학습<span id="trip-badge" class="badge" style="display:none"></span></button>
+    <button data-v="doc" onclick="go('doc')"><span class="ic">📄</span>서류</button>
+    <button data-v="msg" onclick="go('msg')"><span class="ic">✉️</span>문자</button>
+  </nav>
+
+  <!-- 바텀시트 (하루 출결 입력 · 월 1회 현황) -->
+  <div class="sheet-back" id="sheet-back" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-head"><h2 id="sheet-title"></h2><button class="x" onclick="closeSheet()">✖</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+    <div class="sheet-foot" id="sheet-foot"></div>
+  </div>
+
+  <div class="dlg-back" id="dlg-back">
+    <div class="dlg"><div class="msg" id="dlg-msg"></div><div class="row" id="dlg-btns"></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+  /* ===================== 공통 ===================== */
+  const TRIP_LIMIT = 20;
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  const S = {
+    students: [], db: {}, loaded: {}, trips: [], tripsReady: false,
+    hol: {}, today: '', y: 0, m: 0, sel: '', fetching: false, view: 'cal'
+  };
+
+  const pad = n => (n < 10 ? '0' : '') + n;
+  const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const dparse = v => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return null; const a = v.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); };
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = id => document.getElementById(id);
+
+  /* ── 연결 설정 (이 휴대폰에만 저장) ── */
+  const CFG_KEY = 'chulcheck-app-v28';
+  let CFG = { url: '', pin: '' };
+  try { CFG = Object.assign(CFG, JSON.parse(localStorage.getItem(CFG_KEY) || '{}')); } catch (e) {}
+  function storeCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
+
+  /* 서버 함수 호출 — 시트에 붙은 Apps Script(App.gs)를 거쳐 Code.gs 함수를 그대로 부릅니다 */
+  async function call(fn, ...args) {
+    let res;
+    try {
+      res = await fetch(CFG.url, {
+        method: 'POST', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pin: CFG.pin, fn: fn, args: args })
+      });
+    } catch (e) { throw new Error('인터넷 연결을 확인해 주세요.'); }
+    let j;
+    try { j = await res.json(); } catch (e) { throw new Error('연결 주소가 맞는지 확인해 주세요. (…/exec 로 끝나는 웹앱 주소)'); }
+    if (j.error) {
+      if (j.code === 'BAD_PIN' || j.code === 'LOCKED' || j.code === 'NO_PIN') openSetup(false, j.error);
+      const err = new Error(j.error); err.code = j.code; throw err;
+    }
+    return j.result;
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
+  }
+  function dialog(msg, buttons) {
+    return new Promise(resolve => {
+      $('dlg-msg').textContent = msg;
+      $('dlg-btns').innerHTML = '';
+      buttons.forEach(b => {
+        const el = document.createElement('button');
+        el.className = 'btn' + (b.primary ? ' primary' : '');
+        el.textContent = b.label;
+        el.onclick = () => { $('dlg-back').classList.remove('open'); resolve(b.value); };
+        $('dlg-btns').appendChild(el);
+      });
+      $('dlg-back').classList.add('open');
+    });
+  }
+  const alertBox = msg => dialog(msg, [{ label: '확인', value: true, primary: true }]);
+  const confirmBox = (msg, ok) => dialog(msg, [{ label: '취소', value: false }, { label: ok || '확인', value: true, primary: true }]);
+  function busy(on, text) { const l = $('loading'); l.textContent = text || '불러오는 중…'; l.classList.toggle('on', !!on); }
+
+  function periodsOf(dow) {
+    return (dow === 1 || dow === 3 || dow === 5)
+      ? ['조회', '1교시', '2교시', '3교시', '4교시', '5교시', '6교시', '종례']
+      : ['조회', '1교시', '2교시', '3교시', '4교시', '5교시', '6교시', '7교시', '종례'];
+  }
+  function statusColor(r) {
+    if (r.detail === '체험') return 'var(--c-trip)';
+    return { 결석: 'var(--c-abs)', 지각: 'var(--c-late)', 조퇴: 'var(--c-leave)', 결과: 'var(--c-res)' }[r.status] || '#b3cde0';
+  }
+  function tagOf(r) {
+    if (r.reason === '질병' && r.docType === '의견서') return '📝의견서';
+    if (r.reason === '질병' && r.docType === '병원') return '🏥병원';
+    if (r.detail === '생리') return '🌙생리';
+    if (r.detail === '체험') return '🧳체험';
+    if (r.detail === '대학') return '🎓대학';
+    return '';
+  }
+  function labelOf(r) {
+    let t = (r.reason || '') + r.status;
+    if (r.period && r.status !== '결석') t += '-' + r.period;
+    return t;
+  }
+  function withNo(list) {
+    return (list || []).map(t => { const i = S.students.indexOf(t.name); t.no = i === -1 ? '' : i + 1; return t; });
+  }
+
+  /* ===================== 시작 ===================== */
+  document.addEventListener('DOMContentLoaded', init);
+
+  function init() {
+    if (!CFG.url || !CFG.pin) { openSetup(false); return; }
+    $('splash').style.display = 'block';
+    call('appInit').then(data => {
+      $('setup').classList.remove('on');
+      if (data.sheetUrl) $('sheet-link').href = data.sheetUrl;
+      S.students = data.students || [];
+      S.db = data.db || {};
+      S.loaded = {};
+      (data.months || []).forEach(m => S.loaded[m] = true);
+      S.hol = {};
+      (data.holidays || []).forEach(h => S.hol[h.date] = h.why);
+      S.today = data.today;
+      const t = dparse(S.today);
+      S.y = t.getFullYear(); S.m = t.getMonth() + 1; S.sel = S.today;
+      $('splash').style.display = 'none';
+      fillStudentSelect();
+      go(S.view);
+      ensureMonths();
+      loadTrips();
+    }).catch(e => {
+      if (e && e.code) return;   // PIN 화면이 이미 열렸습니다
+      $('splash').textContent = '데이터를 불러오지 못했어요 😢 ' + (e && e.message ? e.message : '');
+    });
+  }
+
+  /* ── 연결 화면 ── */
+  function openSetup(fromLock, msg) {
+    $('splash').style.display = 'none';
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+    $('setup').classList.add('on');
+    $('nav').style.display = 'none';
+    $('cfg-url').value = CFG.url || '';
+    $('cfg-pin').value = '';
+    $('url-field').style.display = CFG.url && !fromLock ? 'none' : 'block';
+    $('cfg-extra').style.display = fromLock && S.students.length ? 'flex' : 'none';
+    $('cfg-err').textContent = msg || '';
+  }
+  function closeSetup() { $('setup').classList.remove('on'); $('nav').style.display = 'flex'; go(S.view); }
+  function saveSetup() {
+    const url = $('cfg-url').value.trim(), pin = $('cfg-pin').value.trim();
+    if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)) { $('cfg-err').textContent = 'https://script.google.com/macros/s/…/exec 형태의 주소를 넣어 주세요.'; $('url-field').style.display = 'block'; return; }
+    if (pin.length < 6) { $('cfg-err').textContent = 'PIN은 6자리 이상이에요.'; return; }
+    CFG = { url, pin }; storeCfg();
+    $('cfg-err').textContent = '연결하는 중…';
+    $('nav').style.display = 'flex';
+    init();
+  }
+  async function forgetSetup() {
+    if (!await confirmBox('이 휴대폰에 저장된 연결 주소와 PIN을 지울까요?\n(시트의 출결 기록은 그대로입니다)', '지우기')) return;
+    CFG = { url: '', pin: '' }; storeCfg();
+    S.students = []; S.db = {};
+    openSetup(false);
+  }
+
+  function refreshAll() {
+    S.trips = []; S.tripsReady = false; RH = null; docData = null;
+    $('splash').textContent = '새로 불러오는 중… ✨';
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+    init();
+  }
+
+  function go(v) {
+    S.view = v;
+    document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
+    document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    window.scrollTo(0, 0);
+    renderView();
+  }
+  function renderView() {
+    if (!S.students.length) return;
+    if (S.view === 'cal') renderCal();
+    else if (S.view === 'book') renderBook();
+    else if (S.view === 'trip') openTripView();
+    else if (S.view === 'doc') { if (!docData) loadDocs(); else renderDocList(); }
+    else if (S.view === 'msg') openReply();
+  }
+
+  /* 보고 있는 달과 앞뒤 한 달을 확보 (한 번 읽은 달은 다시 읽지 않음 — PC와 같은 규칙) */
+  function ensureMonths() {
+    if (S.fetching) return;
+    const want = [S.m - 1, S.m, S.m + 1].filter(x => x >= 1 && x <= 12 && !S.loaded[x]);
+    if (!want.length) return;
+    S.fetching = true; busy(true, '기록 불러오는 중…');
+    call('getMonthsData', want).then(res => {
+      S.fetching = false; busy(false);
+      Object.assign(S.db, res.db || {});
+      (res.months || []).forEach(x => S.loaded[x] = true);
+      if (S.view === 'cal' || S.view === 'book') renderView();
+      ensureMonths();
+    }).catch(() => { S.fetching = false; busy(false); });
+  }
+  function mergeMonths(partDb, months) {
+    (months || []).forEach(m => {
+      const mm = pad(m);
+      Object.keys(S.db).forEach(d => { if (d.substring(5, 7) === mm) delete S.db[d]; });
+      S.loaded[m] = true;
+    });
+    Object.assign(S.db, partDb || {});
+  }
+  function moveMonth(n) {
+    let y = S.y, m = S.m + n;
+    if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+    S.y = y; S.m = m;
+    const t = dparse(S.today);
+    S.sel = (t.getFullYear() === y && t.getMonth() + 1 === m) ? S.today : y + '-' + pad(m) + '-01';
+    renderView(); ensureMonths();
+  }
+  function goToday() { const t = dparse(S.today); S.y = t.getFullYear(); S.m = t.getMonth() + 1; S.sel = S.today; renderView(); ensureMonths(); }
+
+  function usageForMonth(ym) {
+    const usage = {};
+    S.students.forEach(n => usage[n] = { note: [], health: [], trip: [] });
+    for (const [date, dayData] of Object.entries(S.db)) {
+      if (date.substring(0, 7) !== ym) continue;
+      for (const [name, info] of Object.entries(dayData)) {
+        if (!usage[name]) usage[name] = { note: [], health: [], trip: [] };
+        if (info.reason === '질병' && info.docType === '의견서') usage[name].note.push(date);
+        if (info.reason === '인정' && info.detail === '생리') usage[name].health.push(date);
+        if (info.reason === '인정' && info.detail === '체험') usage[name].trip.push(date);
+      }
+    }
+    return usage;
+  }
+
+  /* ===================== 📅 달력 ===================== */
+  function renderCal() {
+    const y = S.y, m = S.m;
+    $('cal-title').textContent = y + '년 ' + m + '월';
+    const first = new Date(y, m - 1, 1), n = new Date(y, m, 0).getDate();
+    let h = WD.map((w, i) => `<div class="wd ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</div>`).join('');
+    for (let i = 0; i < first.getDay(); i++) h += '<div class="blank"></div>';
+    for (let d = 1; d <= n; d++) {
+      const dt = new Date(y, m - 1, d), k = dkey(dt), dow = dt.getDay();
+      const recs = Object.entries(S.db[k] || {}).filter(([, r]) => r && r.status);
+      const cls = ['day', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', S.hol[k] ? 'hol' : '',
+                   k === S.today ? 'today' : '', k === S.sel ? 'sel' : ''].join(' ');
+      const dots = recs.slice(0, 3).map(([nm, r]) =>
+        `<span class="dot" style="background:${statusColor(r)}">${esc(nm.length > 2 ? nm.slice(-2) : nm)}</span>`).join('');
+      h += `<div class="${cls}" onclick="pickDay('${k}')"><div class="n">${d}</div>` +
+           (S.hol[k] ? `<div class="hn">${esc(S.hol[k])}</div>` : '') +
+           `<div class="dots">${dots}${recs.length > 3 ? `<span class="more">+${recs.length - 3}</span>` : ''}</div></div>`;
+    }
+    $('cal-grid').innerHTML = h;
+    renderDayRecs();
+  }
+  function pickDay(k) { S.sel = k; renderCal(); }
+  function renderDayRecs() {
+    const k = S.sel, dt = dparse(k);
+    $('day-title').textContent = '🌸 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일(' + WD[dt.getDay()] + ')';
+    const m = dt.getMonth() + 1;
+    if (!S.loaded[m] && dt.getFullYear() === S.y) { $('day-recs').innerHTML = '<div class="empty">이 달 기록을 불러오는 중…</div>'; return; }
+    if (S.hol[k]) { $('day-recs').innerHTML = `<div class="empty">🎈 ${esc(S.hol[k])}</div>`; }
+    const day = S.db[k] || {};
+    const list = S.students.map((n, i) => ({ n, i, r: day[n] })).filter(x => x.r && x.r.status);
+    if (!list.length) { if (!S.hol[k]) $('day-recs').innerHTML = '<div class="empty">모두 출석 ☻</div>'; return; }
+    $('day-recs').innerHTML = list.map(x =>
+      `<div class="rec" onclick="openDay('${k}', ${x.i})">
+         <span class="nm"><span class="no">${x.i + 1}</span>${esc(x.n)}</span>
+         <span class="pill" style="background:${statusColor(x.r)}">${esc(labelOf(x.r))}</span>
+         <span class="tag">${tagOf(x.r)} ${x.r.docSubmitted ? '✔ 서류' : ''}</span>
+       </div>`).join('');
+  }
+
+  /* ===================== 📖 출석부 ===================== */
+  const RS = { 질병: '질', 인정: '인', 무단: '무' };
+  const SS = { 결석: '결', 지각: '지', 조퇴: '조', 결과: '과' };
+  function markHTML(r) {
+    if (!r || !r.status) return '';
+    const trip = r.detail === '체험';
+    const txt = trip ? '체험' : (RS[r.reason] || '') + (SS[r.status] || r.status);
+    let sup = '';
+    if (!trip && r.status !== '결석' && r.period) sup = r.period === '조회' ? '조' : r.period === '종례' ? '종' : r.period.replace('교시', '');
+    return `<span class="mk s-${trip ? '체험' : r.status}">${txt}${sup ? '<sup>' + sup + '</sup>' : ''}${r.docSubmitted && !trip ? '<span class="ok">✓</span>' : ''}</span>`;
+  }
+  function renderBook() {
+    const y = S.y, m = S.m;
+    $('book-sub').textContent = y + '년 ' + m + '월 · 재적 ' + S.students.length + '명';
+    if (!S.loaded[m]) { $('book-table').innerHTML = '<div class="empty" style="padding:40px 20px">이 달 출석부를 펼치는 중…</div>'; return; }
+    const days = [];
+    const n = new Date(y, m, 0).getDate();
+    for (let d = 1; d <= n; d++) {
+      const dt = new Date(y, m - 1, d), dow = dt.getDay();
+      if (dow === 0 || dow === 6) continue;
+      const k = dkey(dt);
+      days.push({ k, d, dow, hol: S.hol[k] });
+    }
+    let h = '<table class="paper"><thead><tr><th class="c-no">번<br>호</th><th class="c-nm">이름</th>';
+    days.forEach(x => {
+      h += `<th class="${x.hol ? 'hol' : ''} ${x.k === S.today ? 'today' : ''}">${x.d}<br>${WD[x.dow]}</th>`;
+    });
+    h += '<th class="sum first">결<br>석</th><th class="sum">지<br>각</th><th class="sum">조<br>퇴</th><th class="sum">결<br>과</th></tr></thead><tbody>';
+
+    const dayAbs = {}; days.forEach(x => dayAbs[x.k] = 0);
+    S.students.forEach((name, i) => {
+      const cnt = { 결석: 0, 지각: 0, 조퇴: 0, 결과: 0 };
+      h += `<tr><td class="c-no">${i + 1}</td><td class="c-nm">${esc(name)}</td>`;
+      days.forEach(x => {
+        if (x.hol) { h += `<td class="hol">${i === 0 ? '<span class="holmark">' + esc(x.hol.slice(0, 6)) + '</span>' : ''}</td>`; return; }
+        const r = (S.db[x.k] || {})[name];
+        if (r && r.status) { cnt[r.status] = (cnt[r.status] || 0) + 1; if (r.status === '결석') dayAbs[x.k]++; }
+        h += `<td class="d ${x.k === S.today ? 'today' : ''}" onclick="openDay('${x.k}', ${i})">${markHTML(r)}</td>`;
+      });
+      const z = v => v ? v : '';
+      h += `<td class="sum first">${z(cnt.결석)}</td><td class="sum">${z(cnt.지각)}</td><td class="sum">${z(cnt.조퇴)}</td><td class="sum">${z(cnt.결과)}</td></tr>`;
+    });
+    h += '</tbody><tfoot><tr><td class="c-no"></td><td class="c-nm">결석</td>';
+    days.forEach(x => h += `<td class="${x.hol ? 'hol' : ''}">${x.hol ? '' : (dayAbs[x.k] || '')}</td>`);
+    h += '<td class="sum first" colspan="4" rowspan="2"></td></tr><tr><td class="c-no"></td><td class="c-nm">출석</td>';
+    days.forEach(x => h += `<td class="${x.hol ? 'hol' : ''}">${x.hol ? '' : (x.k <= S.today ? S.students.length - dayAbs[x.k] : '')}</td>`);
+    h += '</tr></tfoot></table>';
+    $('book-table').innerHTML = h;
+
+    // 오늘 날짜가 보이도록 옆으로 밀어 둡니다
+    const sc = $('book-scroll'), th = sc.querySelector('th.today');
+    if (th) sc.scrollLeft = Math.max(0, th.offsetLeft - 86 - 40 * 3);
+  }
+
+  /* ===================== ✏️ 하루 출결 입력 (PC 사이드 패널과 같은 규칙) ===================== */
+  let D = null;
+  function openDay(k, focusIdx) {
+    const dt = dparse(k);
+    if (dt.getDay() === 0 || dt.getDay() === 6) { toast('주말은 출결을 기록할 수 없습니다! 푹 쉬세요 🌿'); return; }
+    const m = dt.getMonth() + 1;
+    if (!S.loaded[m]) { toast('이 달 기록을 아직 불러오는 중이에요. 잠시 후 다시 눌러 주세요.'); ensureMonths(); return; }
+    const day = S.db[k] || {};
+    D = {
+      date: k, dow: dt.getDay(), focus: focusIdx, onlyMarked: false,
+      usage: usageForMonth(k.substring(0, 7)),
+      rows: S.students.map(n => {
+        const r = day[n] || {};
+        return { status: r.status || '', reason: r.reason || '질병', docType: r.docType || '', detail: r.detail || '',
+                 period: r.period || '', doc: !!r.docSubmitted };
+      })
+    };
+    $('sheet-title').textContent = '🌸 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일(' + WD[dt.getDay()] + ') 출결';
+    $('sheet-foot').innerHTML = '<button class="save" id="day-save" onclick="saveDay()">✨ 뿅! 초고속 저장하기 ✨</button>';
+    renderDaySheet();
+    openSheet();
+    if (focusIdx != null) setTimeout(() => {
+      const el = $('stu-' + focusIdx); if (el) el.scrollIntoView({ block: 'center' });
+    }, 340);
+  }
+  function renderDaySheet() {
+    const marked = D.rows.filter(r => r.status).length;
+    let h = `<div class="filter seg">
+      <button class="${!D.onlyMarked ? 'on' : ''}" onclick="D.onlyMarked=false;renderDaySheet()">전체 ${S.students.length}명</button>
+      <button class="${D.onlyMarked ? 'on' : ''}" onclick="D.onlyMarked=true;renderDaySheet()">기록 있는 학생 ${marked}명</button></div>`;
+    h += S.students.map((n, i) => (D.onlyMarked && !D.rows[i].status) ? '' : `<div class="stu" id="stu-${i}">${stuInner(i)}</div>`).join('');
+    $('sheet-body').innerHTML = h;
+    S.students.forEach((n, i) => { const el = $('stu-' + i); if (el) el.className = 'stu' + (D.rows[i].status ? ' has' : '') + (D.focus === i ? ' focus' : ''); });
+  }
+  function stuInner(i) {
+    const name = S.students[i], r = D.rows[i];
+    const u = D.usage[name] || { note: [], health: [] };
+    const noteOther = u.note.filter(x => x !== D.date), healthOther = u.health.filter(x => x !== D.date);
+    const chips = [];
+    if (noteOther.length) chips.push(`<span class="used-chip">📝 의견서 사용 ${noteOther[0].substring(5)}</span>`);
+    if (healthOther.length) chips.push(`<span class="used-chip">🌙 생리 사용 ${healthOther[0].substring(5)}</span>`);
+    const isTrip = r.status && r.reason === '인정' && r.detail === '체험';
+    const seg = (key, opts) => '<div class="seg">' + opts.map(o =>
+      `<button class="${r[key] === o[0] ? 'on' : ''}" ${o[2] ? 'disabled' : ''} onclick="setRow(${i},'${key}','${o[0]}')">${o[1]}</button>`).join('') + '</div>';
+
+    let h = `<div class="h"><span class="nm">${i + 1}. ${esc(name)}</span>${chips.join('')}${isTrip ? '<span class="trip-lock">🧳 체험학습 기간</span>' : ''}</div>`;
+    h += seg('status', [['', '출석 ☻'], ['결석', '결석'], ['지각', '지각'], ['조퇴', '조퇴'], ['결과', '결과']]);
+    if (r.status) {
+      h += '<div class="sub">' + seg('reason', [['질병', '질병'], ['인정', '인정'], ['무단', '미인정']]) + '</div>';
+      if (r.reason === '질병') h += '<div class="sub">' + seg('docType', [['', '증빙 미정'], ['병원', '병원 서류'], ['의견서', noteOther.length ? '의견서(사용됨)' : '학부모의견서', noteOther.length && r.docType !== '의견서']]) + '</div>';
+      if (r.reason === '인정') h += '<div class="sub">' + seg('detail', [['', '세부 사유'], ['생리', healthOther.length ? '생리(사용됨)' : '생리', healthOther.length && r.detail !== '생리'], ['체험', '체험'], ['대학', '대학별고사'], ['기타', '기타']]) + '</div>';
+      const ps = periodsOf(D.dow);
+      h += '<div class="sub row">';
+      if (r.status !== '결석') {
+        h += `<select class="grow" style="width:auto" onchange="setRow(${i},'period',this.value)"><option value="">교시 선택</option>` +
+             ps.map(p => `<option value="${p}" ${r.period === p ? 'selected' : ''}>${p}</option>`).join('') + '</select>';
+      }
+      if (r.reason !== '무단') h += `<label class="chk"><input type="checkbox" ${r.doc ? 'checked' : ''} onchange="setRow(${i},'doc',this.checked)"> 서류 제출</label>`;
+      h += '</div>';
+      if (r.status === '지각') h += '<div class="hint">지각 → 마지막으로 빠진 교시를 고르세요 (조회부터 그 교시까지 처리)</div>';
+      if (r.status === '조퇴') h += '<div class="hint">조퇴 → 처음 빠진 교시를 고르세요 (그 교시부터 종례까지 처리)</div>';
+    }
+    return h;
+  }
+  function setRow(i, key, val) {
+    const r = D.rows[i];
+    r[key] = val;
+    if (key === 'status') {
+      if (!val) { r.period = ''; r.doc = false; }
+      else if (val === '결석') r.period = '조회';
+      else if (r.period === '조회' && val !== '지각') r.period = '';
+    }
+    if (r.reason === '질병' && r.docType === '의견서' && (key === 'docType' || key === 'reason')) r.doc = true;
+    if (r.reason === '인정' && r.detail === '생리' && (key === 'detail' || key === 'reason')) r.doc = true;
+    if (r.reason === '무단') r.doc = false;
+    if (key === 'doc' || key === 'period') return;   // 화면은 이미 바뀌어 있습니다
+    const el = $('stu-' + i);
+    el.innerHTML = stuInner(i);
+    el.className = 'stu' + (r.status ? ' has' : '') + (D.focus === i ? ' focus' : '');
+  }
+  function saveDay() {
+    const dailyData = {};
+    S.students.forEach((name, i) => {
+      const r = D.rows[i];
+      if (!r.status) return;
+      dailyData[name] = {
+        status: r.status, reason: r.reason,
+        docType: r.reason === '질병' ? r.docType : '',
+        detail: r.reason === '인정' ? r.detail : '',
+        period: r.status === '결석' ? '조회' : r.period,
+        docSubmitted: r.reason === '무단' ? false : r.doc
+      };
+    });
+    const btn = $('day-save'); btn.disabled = true; btn.textContent = '번개처럼 저장 중... ⚡';
+    const date = D.date;
+    call('saveAttendanceToSheet', date, dailyData).then(res => {
+      btn.disabled = false; btn.textContent = '✨ 뿅! 초고속 저장하기 ✨';
+      if (!res || !res.ok) { alertBox(res ? res.message : '저장에 실패했어요.'); return; }
+      S.db[date] = dailyData;
+      closeSheet(); toast('저장 완료! ⚡'); docData = null; renderView();
+    }).catch(e => {
+      btn.disabled = false; btn.textContent = '✨ 뿅! 초고속 저장하기 ✨';
+      alertBox('앗! 오류가 났어요 😢 : ' + e.message);
+    });
+  }
+
+  function openSheet() { $('sheet-back').classList.add('open'); $('sheet').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeSheet() { $('sheet-back').classList.remove('open'); $('sheet').classList.remove('open'); document.body.style.overflow = ''; }
+
+  /* ===================== 📋 월 1회 현황 ===================== */
+  function openUsage() {
+    const ym = S.y + '-' + pad(S.m);
+    const usage = usageForMonth(ym);
+    $('sheet-title').textContent = '📋 ' + S.m + '월 월 1회 사용 현황';
+    const cell = arr => arr.length ? `<span class="lv-bad">사용 ${arr.map(d => d.substring(5)).join(', ')}</span>` : '<span class="lv-ok">가능</span>';
+    $('sheet-body').innerHTML =
+      '<div class="hint">학부모의견서 질병결석과 생리 출결은 학생별로 <b>한 달에 한 번</b>만 인정됩니다. 이미 쓴 학생은 그 달 입력에서 자동으로 잠깁니다.</div>' +
+      '<table class="list"><thead><tr><th>학생</th><th>의견서 질병결석</th><th>생리 출결</th><th>체험</th></tr></thead><tbody>' +
+      S.students.map(n => { const u = usage[n] || { note: [], health: [], trip: [] };
+        return `<tr><td>${esc(n)}</td><td>${cell(u.note)}</td><td>${cell(u.health)}</td><td>${u.trip.length ? u.trip.length + '일' : '-'}</td></tr>`; }).join('') +
+      '</tbody></table>';
+    $('sheet-foot').innerHTML = '<button class="save" onclick="closeSheet()">닫기</button>';
+    openSheet();
+  }
+
+  /* ===================== 🧳 체험학습 ===================== */
+  function loadTrips(after) {
+    call('getFieldTrips').then(res => {
+      S.trips = withNo(res || []); S.tripsReady = true; updateTripBadge();
+      if (after) after();
+    }).catch(() => { S.tripsReady = true; if (after) after(); });
+  }
+  function fillStudentSelect() {
+    $('trip-name').innerHTML = S.students.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  }
+  function openTripView() {
+    if (!S.tripsReady) { $('trip-list').innerHTML = '<div class="empty">목록을 불러오는 중이에요…</div>'; loadTrips(renderTripList); return; }
+    renderTripList();
+  }
+  let hintTimer = null;
+  function updateDueHint() {
+    const s = $('trip-start').value, e = $('trip-end').value, hint = $('due-hint');
+    if (!s || !e) { hint.textContent = '기간을 입력하면 서류 기한을 계산해 드려요.'; return; }
+    hint.textContent = '기한 계산 중...';
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => {
+      call('previewTripDues', s, e).then(r => {
+        if (!r) { hint.textContent = '종료일이 시작일보다 빠릅니다.'; return; }
+        hint.innerHTML = `수업일 <b>${r.schoolDays}일</b> · 계획서 기한 <b>${r.planDue}</b> · 보고서 기한 <b>${r.reportDue}</b>` + limitNote(r.schoolDays);
+      }).catch(() => hint.textContent = '기한을 계산하지 못했어요.');
+    }, 250);
+  }
+  function limitNote(add) {
+    const name = $('trip-name').value, editingId = $('trip-id').value;
+    if (!name) return '';
+    let used = 0;
+    S.trips.forEach(t => { if (t.name === name && t.id !== editingId) used += (Number(t.schoolDays) || 0); });
+    const after = used + (Number(add) || 0);
+    if (after > TRIP_LIMIT) return `<br><span class="lv-bad">⚠️ ${esc(name)} 올해 ${used}일 사용 · 이 건까지 ${after}일 → 한도 20일을 ${after - TRIP_LIMIT}일 넘깁니다</span>`;
+    return `<br><span class="lv-wait">${esc(name)} 올해 ${used}일 사용 · 이 건까지 ${after}일 (남은 ${TRIP_LIMIT - after}일)</span>`;
+  }
+  function resetTripForm() {
+    ['trip-id', 'trip-start', 'trip-end', 'trip-purpose', 'trip-plan', 'trip-report'].forEach(id => $(id).value = '');
+    $('trip-form-title').textContent = '🧳 체험학습 등록';
+    updateDueHint();
+  }
+  function editTrip(id) {
+    const t = S.trips.find(x => x.id === id); if (!t) return;
+    $('trip-id').value = t.id; $('trip-name').value = t.name; $('trip-start').value = t.start; $('trip-end').value = t.end;
+    $('trip-purpose').value = t.purpose || ''; $('trip-plan').value = t.planDate || ''; $('trip-report').value = t.reportDate || '';
+    $('trip-form-title').textContent = '✏️ ' + t.name + ' 체험학습 수정';
+    updateDueHint(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function afterTripChange(res) {
+    S.trips = withNo(res.trips);
+    mergeMonths(res.db, res.months);
+    if (RH) RH.trips = S.trips;
+    docData = null; updateTripBadge();
+  }
+  function submitTrip() {
+    const trip = { id: $('trip-id').value, name: $('trip-name').value, start: $('trip-start').value, end: $('trip-end').value,
+                   purpose: $('trip-purpose').value, planDate: $('trip-plan').value, reportDate: $('trip-report').value };
+    const btn = $('trip-save-btn'); btn.textContent = '저장 중...'; btn.disabled = true;
+    call('saveFieldTrip', trip).then(res => {
+      btn.textContent = '체험학습 저장'; btn.disabled = false;
+      if (!res.ok) { alertBox(res.message); return; }
+      afterTripChange(res); resetTripForm(); renderTripList(); alertBox(res.message);
+    }).catch(e => { btn.textContent = '체험학습 저장'; btn.disabled = false; alertBox('저장 실패 😢 : ' + e.message); });
+  }
+  async function removeTrip(id) {
+    if (!await confirmBox('이 체험학습 기록과 해당 기간의 출결 표시를 지울까요?', '삭제')) return;
+    busy(true, '삭제 중…');
+    call('deleteFieldTrip', id).then(res => {
+      busy(false);
+      if (!res.ok) { alertBox(res.message); return; }
+      afterTripChange(res); renderTripList(); toast('삭제했어요.');
+    }).catch(e => { busy(false); alertBox('삭제 실패 😢 : ' + e.message); });
+  }
+  function tripUsage() {
+    const used = {}; S.students.forEach(n => used[n] = 0);
+    S.trips.forEach(t => used[t.name] = (used[t.name] || 0) + (Number(t.schoolDays) || 0));
+    return S.students.map((n, i) => ({ no: i + 1, name: n, used: used[n] || 0, left: TRIP_LIMIT - (used[n] || 0) }));
+  }
+  function renderTripUsage() {
+    const list = tripUsage();
+    const over = list.filter(x => x.left < 0).length, tight = list.filter(x => x.left >= 0 && x.left <= 3).length;
+    let s = `· 반 전체 ${list.reduce((a, x) => a + x.used, 0)}일`;
+    if (over) s += ` · 초과 ${over}명`; if (tight) s += ` · 3일 이하 ${tight}명`;
+    $('use-sum').textContent = s;
+    $('use-grid').innerHTML = list.map(x => {
+      const cls = x.left < 0 ? 'over' : (x.left <= 3 ? 'warn' : (x.used === 0 ? 'zero' : ''));
+      const pct = Math.min(100, Math.round(x.used / TRIP_LIMIT * 100));
+      return `<div class="use-cell ${cls}"><div class="nm"><small>${x.no}</small>${esc(x.name)}</div>
+        <div class="dy">${x.used}일 · ${x.left < 0 ? -x.left + '일 초과' : '남은 ' + x.left + '일'}</div>
+        <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    }).join('');
+  }
+  function toggleUsage() {
+    const g = $('use-grid'), open = g.style.display === 'none';
+    g.style.display = open ? 'grid' : 'none'; $('use-arrow').textContent = open ? '▴' : '▾';
+  }
+  function renderTripList() {
+    renderTripUsage();
+    if (!S.trips.length) { $('trip-list').innerHTML = '<div class="empty">아직 등록된 체험학습이 없어요.</div>'; return; }
+    $('trip-list').innerHTML = S.trips.map(t => `
+      <div class="tcard">
+        <div class="top2"><div class="who">${esc(t.name)}<small>${t.no ? t.no + '번' : ''}</small></div><div class="hint" style="margin:0">수업일 ${t.schoolDays}일</div></div>
+        <div class="meta">${t.start} ~ ${t.end}${t.purpose ? ' · ' + esc(t.purpose) : ''}</div>
+        <div class="st"><span style="color:#aaa">계획서</span> <span class="lv-${t.planLevel}">${esc(t.planStatus)}</span><br>
+          <span style="color:#aaa">보고서</span> <span class="lv-${t.reportLevel}">${esc(t.reportStatus)}</span></div>
+        <div class="row" style="justify-content:flex-end;margin-top:8px">
+          <button class="btn sm" onclick="editTrip('${esc(t.id)}')">수정</button>
+          <button class="btn sm" onclick="removeTrip('${esc(t.id)}')">삭제</button></div>
+      </div>`).join('');
+  }
+  function updateTripBadge() {
+    const c = S.trips.filter(t => ['bad', 'warn'].includes(t.planLevel) || ['bad', 'warn'].includes(t.reportLevel)).length;
+    const b = $('trip-badge'); b.textContent = c; b.style.display = c > 0 ? 'block' : 'none';
+  }
+
+  /* ===================== 📄 서류 미제출 ===================== */
+  let docData = null;
+  function loadDocs() {
+    $('doc-body').innerHTML = '<div class="empty">전체 기록을 훑어보는 중이에요…</div>';
+    call('getMissingDocs').then(res => { docData = res; renderDocList(); })
+      .catch(e => $('doc-body').innerHTML = '<div class="empty">불러오지 못했어요 : ' + esc(e.message) + '</div>');
+  }
+  function renderDocList() {
+    if (!docData) return;
+    const items = docData.items || [], trips = docData.trips || [];
+    if (!items.length && !trips.length) { $('doc-body').innerHTML = '<div class="empty">🎉 미제출 서류가 없습니다. 깔끔해요!</div>'; return; }
+    let h = '<div class="sec-title">출결 증빙서류 · ' + items.length + '건</div>';
+    if (!items.length) h += '<div class="empty" style="padding:14px 0">모두 제출되었습니다 👍</div>';
+    else {
+      const byName = {};
+      items.forEach(it => (byName[it.name] = byName[it.name] || []).push(it));
+      Object.keys(byName).forEach(name => {
+        h += `<div class="card doc-group"><h3>${esc(name)}<span class="cnt">${byName[name].length}건</span></h3>`;
+        byName[name].forEach(it => {
+          const i = items.indexOf(it);
+          h += `<div class="doc-row"><span class="d">${it.date.substring(5)}</span>${esc(it.label)}${it.period ? ' · ' + esc(it.period) : ''}
+            <div class="row"><button class="btn sm" onclick="docToMsg(${i})">✉️ 문자 문구</button>
+            <button class="btn sm primary" onclick="doMarkDoc(${i}, this)">서류 받음</button></div></div>`;
+        });
+        h += '</div>';
+      });
+    }
+    h += '<div class="sec-title">체험학습 계획서 · 보고서 · ' + trips.length + '건</div>';
+    if (!trips.length) h += '<div class="empty" style="padding:14px 0">모두 제출되었습니다 👍</div>';
+    else {
+      h += trips.map(t => `<div class="tcard"><div class="top2"><div class="who">${esc(t.name)}</div><div class="lv-bad" style="font-size:13px">${esc(t.lack)} 없음</div></div>
+        <div class="meta">${t.start.substring(5)} ~ ${t.end.substring(5)}${t.purpose ? ' · ' + esc(t.purpose) : ''}</div>
+        <div class="st"><span style="color:#aaa">계획서</span> <span class="lv-${t.planLevel}">${esc(t.planStatus)}</span><br>
+        <span style="color:#aaa">보고서</span> <span class="lv-${t.reportLevel}">${esc(t.reportStatus)}</span></div></div>`).join('');
+      h += '<div class="row"><button class="btn primary" onclick="docTripToMsg()">✉️ 체험학습 문자 문구 만들기</button></div>' +
+           '<div class="hint">날짜는 🧳 체험학습 탭에서 수정 버튼으로 입력하세요.</div>';
+    }
+    $('doc-body').innerHTML = h;
+  }
+  function docToMsg(idx) {
+    const it = docData.items[idx]; if (!it) return;
+    rhPending = { tab: 'att', name: it.name, date: it.date, type: it.status || '결석' };
+    go('msg');
+  }
+  function docTripToMsg() { rhPending = { tab: 'check' }; go('msg'); }
+  function doMarkDoc(idx, btn) {
+    const it = docData.items[idx]; if (!it) return;
+    btn.disabled = true; btn.textContent = '저장 중...';
+    call('markDocSubmitted', it.sheetName, it.row, it.col).then(res => {
+      if (!res.ok) { alertBox(res.message); btn.disabled = false; btn.textContent = '서류 받음'; return; }
+      if (S.db[it.date] && S.db[it.date][it.name]) S.db[it.date][it.name].docSubmitted = true;
+      docData.items.splice(idx, 1); renderDocList(); toast(res.message);
+    }).catch(e => { alertBox('저장 실패 😢 : ' + e.message); btn.disabled = false; btn.textContent = '서류 받음'; });
+  }
+
+  /* ===================== ✉️ 학부모 문자 (PC 도우미와 같은 규칙) ===================== */
+  let RH = null, rhTab = 'att', rhPending = null, rhDelArm = {}, rhRows = [];
+  const rhS = { attType: '결석', attStart: '', attEnd: '', attDoc: true, attName: '', tripKind: 'tripReport', tripName: '', tripStart: '', tripEnd: '' };
+  const rAdd = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const rLong = d => (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WD[d.getDay()] + ')';
+  const rShort = d => (d.getMonth() + 1) + '/' + d.getDate();
+  const rIsSchool = d => d.getDay() !== 0 && d.getDay() !== 6 && !RH.holMap[dkey(d)];
+  const rGiven = f => { f = (f || '').trim().replace(/\s+/g, ''); return f.length === 4 ? f.slice(2) : f.length === 3 ? f.slice(1) : f; };
+  const rBat = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 !== 0; };
+  const rWithI = g => !g ? '○○' : (rBat(g) ? g + '이' : g);
+  const rVoc = g => !g ? '○○아' : (rBat(g) ? g + '아' : g + '야');
+  const rRange = (s, e) => dkey(s) === dkey(e) ? rLong(s) : rLong(s) + '~' + rLong(e);
+  const rFill = (tpl, map) => { let t = tpl || ''; for (const k in map) t = t.split(k).join(map[k]); return t; };
+
+  function rDue(base) {
+    const counted = [], skipped = [];
+    let d = new Date(base), g = 0;
+    while (counted.length < 5 && g < 400) {
+      if (d.getDay() !== 0 && d.getDay() !== 6) {
+        if (RH.holMap[dkey(d)]) skipped.push([new Date(d), RH.holMap[dkey(d)]]); else counted.push(new Date(d));
+      }
+      d = rAdd(d, 1); g++;
+    }
+    const due = counted[counted.length - 1], t0 = dparse(RH.today);
+    let left = 0;
+    if (due) { let c = new Date(t0), g2 = 0; while (c <= due && g2 < 400) { if (rIsSchool(c)) left++; c = rAdd(c, 1); g2++; } }
+    return { counted, skipped, due, left, past: !!(due && due < t0) };
+  }
+  function openReply() {
+    if (RH) { rhApplyPending(); renderReply(); return; }
+    $('reply-body').innerHTML = '<div class="empty">불러오는 중…</div>';
+    call('getReplyHelperData').then(res => {
+      RH = res; RH.holMap = {};
+      (res.holidays || []).forEach(h => RH.holMap[h.date] = h.why);
+      if (!rhS.attStart) rhS.attStart = res.today;
+      if (!rhS.attName && res.students.length) rhS.attName = res.students[0];
+      if (!rhS.tripName && res.students.length) rhS.tripName = res.students[0];
+      rhApplyPending(); renderReply();
+    }).catch(e => $('reply-body').innerHTML = '<div class="empty">불러오지 못했어요 : ' + esc(e.message) + '</div>');
+  }
+  function setReplyTab(m) { rhTab = m; renderReply(); }
+  function rhApplyPending() {
+    if (!rhPending) return;
+    if (rhPending.tab === 'att') {
+      rhTab = 'att';
+      if (rhPending.name) rhS.attName = rhPending.name;
+      if (rhPending.date) { rhS.attStart = rhPending.date; rhS.attEnd = ''; }
+      if (rhPending.type) rhS.attType = rhPending.type;
+    } else if (rhPending.tab) rhTab = rhPending.tab;
+    rhPending = null;
+  }
+  function renderReply() {
+    if (!RH) return;
+    document.querySelectorAll('#rtabs button').forEach(b => b.className = (b.dataset.m === rhTab ? 'on' : ''));
+    const box = $('reply-body');
+    box.innerHTML = rhTab === 'att' ? viewAtt() : rhTab === 'trip' ? viewTrip() : rhTab === 'check' ? viewCheck() : viewSet();
+  }
+  function stuOptions(sel) { return RH.students.map(n => `<option value="${esc(n)}" ${n === sel ? 'selected' : ''}>${esc(n)}</option>`).join(''); }
+  function dueCard(title, r) {
+    if (!r || !r.due) return '';
+    return '<div class="due-card"><div class="eyebrow">' + title + '</div>' +
+      '<div class="big">' + r.due.getFullYear() + '년 ' + rLong(r.due) + '까지</div>' +
+      '<div class="left">' + (r.past ? '기한이 지났습니다.' : '오늘 포함 등교일 ' + r.left + '일 남음') + '</div>' +
+      '<div class="daychips">' + r.counted.map((d, i) => '<div class="daychip' + (i === r.counted.length - 1 ? ' last' : '') + '"><b>' + (i + 1) + '일째</b>' + rShort(d) + '(' + WD[d.getDay()] + ')</div>').join('') + '</div>' +
+      (r.skipped.length ? '<div class="skip-note">제외한 날 : ' + r.skipped.map(x => rShort(x[0]) + ' ' + esc(x[1])).join(', ') + '</div>' : '') + '</div>';
+  }
+  function msgBox(id, text) {
+    return '<div class="card"><h3>보낼 문구</h3><div class="msg-out" id="' + id + '">' + esc(text) + '</div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn primary" onclick="rhCopy(\'' + id + '\')">📋 문구 복사</button></div>' +
+      '<div class="hint">복사해서 문자나 카카오톡에 붙여넣으세요.</div></div>';
+  }
+  function viewAtt() {
+    const st = dparse(rhS.attStart);
+    let en = dparse(rhS.attEnd) || st, warn = '';
+    if (st && en && en < st) { en = st; warn = '마지막 날이 시작일보다 빨라서 시작일 하루로 계산했습니다.'; }
+    const r = en ? rDue(en) : null;
+    if (en && !rIsSchool(en)) warn = '고른 마지막 날이 등교일이 아닙니다. 그다음 등교일부터 세었습니다.';
+    const g = rGiven(rhS.attName);
+    const msg = !st ? '날짜를 골라 주세요.' : rFill(RH.settings.att, {
+      '{학생}': rWithI(g), '{유형}': rhS.attType, '{출결일}': rRange(st, en),
+      '{기한}': (r && r.due) ? rLong(r.due) : '', '{증빙}': rhS.attDoc ? RH.settings.doc : '' });
+    return '<div class="card"><h3>출결신고서 제출 안내 <span class="hint">· 출결일 포함 등교일 5일 이내</span></h3><div class="grid2">' +
+      '<div class="field full"><label>학생</label><select onchange="rhSet(\'attName\', this.value)">' + stuOptions(rhS.attName) + '</select></div>' +
+      '<div class="field"><label>출결일 (시작)</label><input type="date" value="' + rhS.attStart + '" onchange="rhSet(\'attStart\', this.value)"></div>' +
+      '<div class="field"><label>마지막 날 (여러 날)</label><input type="date" value="' + rhS.attEnd + '" onchange="rhSet(\'attEnd\', this.value)"></div></div>' +
+      '<div style="margin-top:12px"><div class="hint" style="margin:0 0 6px">출결 유형</div><div class="seg">' +
+      ['결석', '지각', '조퇴', '결과'].map(t => '<button class="' + (t === rhS.attType ? 'on' : '') + '" onclick="rhSet(\'attType\',\'' + t + '\')">' + t + '</button>').join('') + '</div></div>' +
+      '<label class="chk" style="margin-top:12px"><input type="checkbox" ' + (rhS.attDoc ? 'checked' : '') + ' onchange="rhSet(\'attDoc\', this.checked)"> 증빙서류 안내 문장 넣기</label>' +
+      (warn ? '<div class="warnbox">' + esc(warn) + '</div>' : '') + '</div>' +
+      dueCard('출결신고서 제출 기한', r) + msgBox('msg-att', msg);
+  }
+  function viewTrip() {
+    const st = dparse(rhS.tripStart);
+    let en = dparse(rhS.tripEnd) || st;
+    if (st && en && en < st) en = st;
+    const isReport = rhS.tripKind === 'tripReport';
+    const r = (isReport && en) ? rDue(en) : null;
+    const g = rGiven(rhS.tripName);
+    const msg = !st ? '날짜를 골라 주세요.' : rFill(RH.settings[rhS.tripKind], {
+      '{학생}': rWithI(g), '{기간}': rRange(st, en), '{시작일}': rLong(st), '{종료일}': rLong(en), '{기한}': (r && r.due) ? rLong(r.due) : '' });
+    const picks = RH.trips.map((t, i) => `<option value="${i}">${esc(t.name)} · ${t.start.substring(5)}~${t.end.substring(5)} ${esc(t.purpose || '')}</option>`).join('');
+    return '<div class="card"><h3>현장체험학습 서류 제출 안내</h3>' +
+      (RH.trips.length ? '<div class="field" style="margin-bottom:10px"><label>등록된 체험학습에서 불러오기</label><select onchange="rhPickTrip(this.value)"><option value="">직접 입력</option>' + picks + '</select></div>' : '') +
+      '<div class="grid2"><div class="field full"><label>학생</label><select onchange="rhSet(\'tripName\', this.value)">' + stuOptions(rhS.tripName) + '</select></div>' +
+      '<div class="field"><label>시작일</label><input type="date" value="' + rhS.tripStart + '" onchange="rhSet(\'tripStart\', this.value)"></div>' +
+      '<div class="field"><label>종료일</label><input type="date" value="' + rhS.tripEnd + '" onchange="rhSet(\'tripEnd\', this.value)"></div></div>' +
+      '<div style="margin-top:12px"><div class="hint" style="margin:0 0 6px">보낼 내용</div><div class="seg">' +
+      '<button class="' + (isReport ? 'on' : '') + '" onclick="rhSet(\'tripKind\',\'tripReport\')">보고서 제출</button>' +
+      '<button class="' + (!isReport ? 'on' : '') + '" onclick="rhSet(\'tripKind\',\'tripApply\')">신청서 제출</button></div></div></div>' +
+      (isReport ? dueCard('체험학습 보고서 제출 기한', r)
+        : (st ? '<div class="due-card"><div class="eyebrow">체험학습 신청서 제출 기한</div><div class="big">' + rLong(st) + ' 전까지</div>' +
+                '<div class="left">' + (st <= dparse(RH.today) ? '시작일이 오늘이거나 이미 지났습니다.' : '') + '</div></div>' : '')) +
+      msgBox('msg-trip', msg);
+  }
+  function rhPickTrip(i) {
+    if (i === '') return;
+    const t = RH.trips[+i]; if (!t) return;
+    rhS.tripName = t.name; rhS.tripStart = t.start; rhS.tripEnd = t.end; renderReply();
+  }
+  function tripRows() {
+    const t0 = dparse(RH.today);
+    return RH.trips.map(t => {
+      const s = dparse(t.start), e = dparse(t.end);
+      const dl = dparse(t.reportDue) || (e ? rDue(e).due : null);
+      let st, chip, left = 0;
+      if (dl) { let c = new Date(t0), g = 0; while (c <= dl && g < 400) { if (rIsSchool(c)) left++; c = rAdd(c, 1); g++; } }
+      if (t.reportDate) { st = 'done'; chip = '제출 완료'; }
+      else if (dl && dl < t0) { st = 'over'; chip = '기한 지남'; }
+      else if (e && t0 <= e) { st = 'ongoing'; chip = (s > t0) ? '체험 예정' : '체험 중'; }
+      else if (left <= 1) { st = 'urgent'; chip = '오늘 마감'; }
+      else if (left === 2) { st = 'urgent'; chip = '내일 마감'; }
+      else { st = 'due'; chip = '미제출'; }
+      const g2 = rGiven(t.name);
+      const vars = { '{학생}': rWithI(g2), '{이름아}': rVoc(g2), '{기간}': (s && e) ? rRange(s, e) : '', '{기한}': dl ? rLong(dl) : '',
+        '{안내}': (e && e < t0) ? '보고서가 아직 제출되지 않아 안내드립니다.' : '보고서 제출 안내드립니다.' };
+      return { t, s, e, dl, left, st, chip, parent: rFill(RH.settings.tripRemind, vars), student: rFill(RH.settings.student, vars) };
+    }).sort((a, b) => {
+      const ad = a.st === 'done' ? 1 : 0, bd = b.st === 'done' ? 1 : 0;
+      if (ad !== bd) return ad - bd;
+      if (a.dl && b.dl && +a.dl !== +b.dl) return a.dl - b.dl;
+      return (a.t.no || 99) - (b.t.no || 99);
+    });
+  }
+  function viewCheck() {
+    rhRows = tripRows();
+    const cnt = s => rhRows.filter(x => x.st === s).length;
+    const notDone = rhRows.filter(x => x.st !== 'done').length, hot = cnt('urgent') + cnt('over');
+    let h = '<div class="sumgrid">' +
+      `<div class="sumbox"><b>${notDone}</b><span>미제출</span></div>` +
+      `<div class="sumbox${hot ? ' hot' : ''}"><b>${hot}</b><span>임박·지남</span></div>` +
+      `<div class="sumbox"><b>${cnt('ongoing')}</b><span>체험 중·예정</span></div>` +
+      `<div class="sumbox"><b>${cnt('done')}</b><span>제출 완료</span></div></div>`;
+    if (!rhRows.length) h += '<div class="empty">등록된 체험학습이 없습니다. 아래에서 나이스 목록을 붙여넣어 보세요.</div>';
+    else h += rhRows.map((x, i) => {
+      const t = x.t;
+      const dueTxt = x.st === 'done' ? '보고서 제출 ' + esc(t.reportDate)
+        : x.st === 'over' ? '기한 <b>' + (x.dl ? rLong(x.dl) : '-') + '</b> 지남'
+        : '기한 <b>' + (x.dl ? rLong(x.dl) : '-') + '</b>까지 · 등교일 ' + x.left + '일 남음';
+      const acts = x.st === 'done'
+        ? `<button class="btn sm" onclick="rhMarkReport('${esc(t.id)}','')">미제출로 되돌리기</button>`
+        : `<button class="btn sm primary" onclick="rhCopyRow(${i},'parent')">학부모 문구 복사</button>
+           <button class="btn sm" onclick="rhCopyRow(${i},'student')">학생 문구 복사</button>
+           <button class="btn sm" onclick="rhMarkReport('${esc(t.id)}','${RH.today}')">제출 완료</button>`;
+      return `<div class="titem s-${x.st}">
+        <div class="row" style="justify-content:space-between"><div class="who">${t.no ? '<span class="no">' + t.no + '번</span>' : ''}${esc(t.name)}</div><span class="tchip">${x.chip}</span></div>
+        <div class="meta">${(x.s && x.e) ? rRange(x.s, x.e) : ''}${t.purpose ? ' · ' + esc(t.purpose) : ''}</div>
+        <div class="due">${dueTxt}</div>
+        <div class="row" style="margin-top:8px">${acts}
+          <button class="btn sm" onclick="rhDelTrip('${esc(t.id)}')">${rhDelArm[t.id] ? '한 번 더 누르면 삭제' : '삭제'}</button></div>
+        <details style="margin-top:8px"><summary class="hint" style="margin:0;cursor:pointer">문구 보기</summary>
+          <div class="hint">학부모용</div><div class="msg-out" id="rp-${i}">${esc(x.parent)}</div>
+          <div class="hint">학생용</div><div class="msg-out" id="rs-${i}">${esc(x.student)}</div></details></div>`;
+    }).join('');
+    h += '<div class="sec-title">나이스 신청 목록 붙여넣기</div><div class="card">' +
+      '<div class="hint" style="margin:0 0 8px">나이스 체험학습 신청 목록 표를 복사해 붙여넣으세요. 같은 학생·같은 기간은 보고서 제출여부만 갱신하고, 없는 건은 새로 등록합니다.</div>' +
+      '<textarea id="rh-paste" rows="4" placeholder="2026.11.05&#9;3&#9;5&#9;23&#9;최서연&#9;2026.11.10 00:00 ~ 2026.11.13 23:59&#9;외조모댁&#9;20&#9;4&#9;8&#9;12&#9;&#9;Y"></textarea>' +
+      '<div class="row" style="margin-top:8px"><button class="btn primary" onclick="rhImportNeis()">목록 불러오기</button></div></div>' +
+      '<div class="sec-title">한 명씩 추가</div><div class="card"><div class="grid2">' +
+      '<div class="field full"><label>학생</label><select id="rh-an">' + stuOptions('') + '</select></div>' +
+      '<div class="field"><label>시작일</label><input type="date" id="rh-as"></div>' +
+      '<div class="field"><label>종료일</label><input type="date" id="rh-ae"></div>' +
+      '<div class="field full"><label>체험장소</label><input type="text" id="rh-ap" placeholder="예) 할머니댁"></div></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn primary" onclick="rhAddTrip()">추가</button></div></div>';
+    return h;
+  }
+  function rhCopyRow(i, which) {
+    const x = rhRows[i]; if (!x) return;
+    copyText(which === 'parent' ? x.parent : x.student, $((which === 'parent' ? 'rp-' : 'rs-') + i));
+  }
+  function rhMarkReport(id, dateStr) {
+    busy(true, '저장 중…');
+    call('markTripReport', id, dateStr).then(res => {
+      busy(false);
+      if (!res.ok) { alertBox(res.message); return; }
+      RH.trips = withNo(res.trips); S.trips = RH.trips; updateTripBadge(); docData = null;
+      // (서류O) 표시가 바뀌었을 수 있으니 출결도 새로 받아옵니다
+      S.loaded = {}; ensureMonths(); renderReply(); toast(dateStr ? '제출 완료로 표시했어요.' : '미제출로 되돌렸어요.');
+    }).catch(e => { busy(false); alertBox('실패 😢 : ' + e.message); });
+  }
+  function rhDelTrip(id) {
+    if (!rhDelArm[id]) { rhDelArm = {}; rhDelArm[id] = true; renderReply(); return; }
+    rhDelArm = {}; busy(true, '삭제 중…');
+    call('deleteFieldTrip', id).then(res => {
+      busy(false);
+      if (!res.ok) { alertBox(res.message); return; }
+      afterTripChange(res); renderReply();
+    }).catch(e => { busy(false); alertBox('삭제 실패 😢 : ' + e.message); });
+  }
+  function rhAddTrip() {
+    const trip = { id: '', name: $('rh-an').value, start: $('rh-as').value, end: $('rh-ae').value || $('rh-as').value,
+                   purpose: $('rh-ap').value, planDate: '', reportDate: '' };
+    busy(true, '저장 중…');
+    call('saveFieldTrip', trip).then(res => {
+      busy(false);
+      if (!res.ok) { alertBox(res.message); return; }
+      afterTripChange(res); renderReply(); toast('추가했어요.');
+    }).catch(e => { busy(false); alertBox('저장 실패 😢 : ' + e.message); });
+  }
+  function rhImportNeis() {
+    const txt = $('rh-paste').value;
+    if (!txt.trim()) { toast('붙여넣은 내용이 없습니다.'); return; }
+    busy(true, '읽는 중…');
+    call('importNeisTrips', txt).then(res => {
+      busy(false);
+      if (!res.ok) { alertBox(res.message); return; }
+      RH.trips = withNo(res.trips); S.trips = RH.trips; updateTripBadge(); docData = null;
+      S.loaded = {}; ensureMonths(); renderReply();
+      let m = '새로 등록 ' + res.added.length + '건 / 갱신 ' + res.updated.length + '건 / 변경 없음 ' + res.same.length + '건';
+      if (res.skippedName.length) m += '\n\n명단에 없어 건너뜀 : ' + res.skippedName.join(', ');
+      if (res.warns.length) m += '\n\n[확인이 필요한 신청]\n· ' + res.warns.join('\n· ');
+      alertBox(m);
+    }).catch(e => { busy(false); alertBox('불러오기 실패 😢 : ' + e.message); });
+  }
+  function viewSet() {
+    const keys = ['att', 'doc', 'tripReport', 'tripApply', 'tripRemind', 'student'];
+    const vars = { att: '{학생} {유형} {출결일} {기한} {증빙}', doc: '(출결신고서 문구의 {증빙} 자리에 들어갑니다)',
+      tripReport: '{학생} {기간} {시작일} {종료일} {기한}', tripApply: '{학생} {기간} {시작일} {종료일}',
+      tripRemind: '{학생} {기간} {기한} {안내}', student: '{이름아} {기간} {기한}' };
+    let h = '<div class="hint">문구를 고치면 \'문구설정\' 시트에 저장됩니다. PC 창과 어플이 같은 문구를 씁니다.</div>';
+    h += keys.map(k => '<div class="card"><h3>' + esc(RH.labels[k]) + '</h3>' +
+      '<textarea id="set-' + k + '" rows="' + (k === 'doc' ? 2 : 6) + '">' + esc(RH.settings[k]) + '</textarea>' +
+      '<div class="hint">쓸 수 있는 칸 : ' + esc(vars[k]) + '</div></div>').join('');
+    h += '<div class="row"><button class="btn primary" onclick="rhSaveSet()">문구 저장</button><button class="btn" onclick="rhResetSet()">기본 양식으로 되돌리기</button></div>';
+    h += '<div class="sec-title">학교 휴업일 · 임시공휴일</div><div class="card">' +
+      '<div class="hint" style="margin:0 0 8px">재량휴업일·개교기념일·방학 등을 한 줄에 하나씩. 날짜 하나(<b>2026-12-24</b>) 또는 기간(<b>2026-12-31~2027-03-01</b>) 모두 됩니다.</div>' +
+      '<textarea id="hol-add" rows="3" placeholder="2026-12-24&#10;2026-12-31~2027-03-01"></textarea>' +
+      '<div class="field" style="margin-top:8px"><label>내용 (표시될 이름)</label><input type="text" id="hol-why" placeholder="학교 휴업일"></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn primary" onclick="rhAddHoliday()">휴업일 추가</button></div>' +
+      '<div class="hint">현재 등록된 휴일 ' + RH.holidays.length + '일 : ' + esc(RH.holidays.slice(-8).map(x => x.date.substring(5) + ' ' + x.why).join(', ')) + (RH.holidays.length > 8 ? ' …' : '') + '</div></div>';
+    return h;
+  }
+  function rhSaveSet() {
+    const obj = {};
+    ['att', 'doc', 'tripReport', 'tripApply', 'tripRemind', 'student'].forEach(k => obj[k] = $('set-' + k).value);
+    busy(true, '저장 중…');
+    call('saveMsgSettings', obj).then(res => { busy(false); RH.settings = res.settings; toast('문구를 저장했습니다'); })
+      .catch(e => { busy(false); alertBox('저장 실패 😢 : ' + e.message); });
+  }
+  async function rhResetSet() {
+    if (!await confirmBox('모든 문구를 기본 양식으로 되돌릴까요?', '되돌리기')) return;
+    call('resetMsgSettings').then(res => { RH.settings = res.settings; renderReply(); toast('기본 양식으로 되돌렸어요'); })
+      .catch(e => alertBox('실패 😢 : ' + e.message));
+  }
+  function rhAddHoliday() {
+    const txt = $('hol-add').value, why = $('hol-why').value;
+    if (!txt.trim()) { toast('날짜를 적어주세요.'); return; }
+    busy(true, '추가 중…');
+    call('addHolidayLines', txt, why).then(res => {
+      busy(false);
+      RH.holidays = res.holidays; RH.holMap = {}; S.hol = {};
+      res.holidays.forEach(h => { RH.holMap[h.date] = h.why; S.hol[h.date] = h.why; });
+      renderReply();
+      let m = res.added + '일을 추가했습니다.';
+      if (res.bad.length) m += '\n\n읽지 못한 줄 :\n· ' + res.bad.join('\n· ');
+      alertBox(m);
+    }).catch(e => { busy(false); alertBox('실패 😢 : ' + e.message); });
+  }
+  function rhSet(k, v) { rhS[k] = v; renderReply(); }
+  function rhCopy(id) { const el = $(id); copyText(el.innerText, el); }
+
+  /* 휴대폰에서도 되도록 세 가지 방법으로 복사합니다 */
+  function copyText(text, selEl) {
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) { toast('복사했습니다 📋'); return; }
+      if (selEl) { const r = document.createRange(); r.selectNodeContents(selEl); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      toast('문구를 선택해 두었어요. 길게 눌러 복사하세요.');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('복사했습니다 📋'), fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+  </script>
+</body>
+</html>
