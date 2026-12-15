@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>출첵 요정</title>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-  <!-- 📱 자동 출첵 요정 설치형 어플 v2.8 · ⓒ 2026 Developed by chemtsso -->
+  <!-- 📱 자동 출첵 요정 설치형 어플 v2.9 · ⓒ 2026 Developed by chemtsso -->
   <style>
     :root {
       --pink: #ffb7b2; --pink-deep: #ff8a8c; --pink-soft: #ffe5ec; --cream: #fffdf5;
@@ -187,6 +187,7 @@
     .tcard .who { font-size: 17px; color: #444; } .tcard .who small { color: #bbb; font-size: 12px; margin-left: 4px; }
     .tcard .meta { font-size: 13px; color: #aaa; margin-top: 3px; }
     .tcard .st { font-size: 13px; margin-top: 5px; line-height: 1.5; }
+    .due-mini { font-size: 12px; color: #aaa; margin-left: 4px; }
     .fold { cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; }
 
     /* ── 서류 / 문자 ── */
@@ -339,7 +340,7 @@
           <div class="field"><label>종료일</label><input type="date" id="trip-end" onchange="updateDueHint()"></div>
           <div class="field full"><label>사유 / 장소</label><input type="text" id="trip-purpose" placeholder="예) 가족여행 - 제주"></div>
           <div class="field"><label>계획서 제출일</label><input type="date" id="trip-plan"></div>
-          <div class="field"><label>보고서 제출일</label><input type="date" id="trip-report"></div>
+          <div class="field"><label>보고서</label><label class="chk" style="width:100%;justify-content:center;padding:10px"><input type="checkbox" id="trip-report-chk"> 제출함</label></div>
         </div>
         <div id="due-hint" class="hint">기간을 입력하면 서류 기한을 계산해 드려요.</div>
         <input type="hidden" id="trip-id">
@@ -853,15 +854,50 @@
     if (!S.tripsReady) { $('trip-list').innerHTML = '<div class="empty">목록을 불러오는 중이에요…</div>'; loadTrips(renderTripList); return; }
     renderTripList();
   }
+  /* ── 보고서 제출 체크 (v2.9) ──
+   * 날짜를 따로 적지 않고 '기한 안에 냈다'로 표시합니다.
+   * 시트에는 오늘(마감이 지났으면 마감일)을 적어 두어 상태가 '✅ 제출 완료'가 되게 합니다. */
+  const localToday = () => dkey(new Date());
+  const reportMarkDate = due => { const t = localToday(); return (due && due < t) ? due : t; };
+  const dueLabel = d => { const x = dparse(d); return x ? (x.getMonth() + 1) + '/' + x.getDate() + '(' + WD[x.getDay()] + ')' : '-'; };
+  function monthsOfTrip(t) {
+    const out = [], s = dparse(t.start), e = dparse(t.end);
+    if (!s || !e) return out;
+    let c = new Date(s.getFullYear(), s.getMonth(), 1), g = 0;
+    while (c <= e && g < 24) { out.push(c.getMonth() + 1); c = new Date(c.getFullYear(), c.getMonth() + 1, 1); g++; }
+    return out;
+  }
+  /* 시트에 기록하고, (서류O) 표시가 바뀐 달만 다시 받아옵니다 */
+  function setTripReport(id, done) {
+    const t = S.trips.find(x => x.id === id) || (RH && RH.trips.find(x => x.id === id)) || {};
+    const date = done ? reportMarkDate(t.reportDue) : '';
+    return call('markTripReport', id, date).then(res => {
+      if (!res.ok) throw new Error(res.message);
+      S.trips = withNo(res.trips); if (RH) RH.trips = S.trips;
+      docData = null; updateTripBadge();
+      const ms = monthsOfTrip(t);
+      if (ms.length) call('getMonthsData', ms).then(r => { mergeMonths(r.db, r.months); if (S.view === 'cal' || S.view === 'book') renderView(); });
+      return res;
+    });
+  }
+  function toggleTripReport(id, el) {
+    el.disabled = true;
+    setTripReport(id, el.checked).then(() => {
+      renderTripList(); toast(el.checked ? '보고서 제출로 표시했어요 ✓' : '보고서 미제출로 되돌렸어요.');
+    }).catch(e => { el.checked = !el.checked; el.disabled = false; alertBox('저장 실패 😢 : ' + e.message); });
+  }
+
   let hintTimer = null;
   function updateDueHint() {
     const s = $('trip-start').value, e = $('trip-end').value, hint = $('due-hint');
+    S.lastDue = '';
     if (!s || !e) { hint.textContent = '기간을 입력하면 서류 기한을 계산해 드려요.'; return; }
     hint.textContent = '기한 계산 중...';
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => {
       call('previewTripDues', s, e).then(r => {
         if (!r) { hint.textContent = '종료일이 시작일보다 빠릅니다.'; return; }
+        S.lastDue = r.reportDue;
         hint.innerHTML = `수업일 <b>${r.schoolDays}일</b> · 계획서 기한 <b>${r.planDue}</b> · 보고서 기한 <b>${r.reportDue}</b>` + limitNote(r.schoolDays);
       }).catch(() => hint.textContent = '기한을 계산하지 못했어요.');
     }, 250);
@@ -876,14 +912,16 @@
     return `<br><span class="lv-wait">${esc(name)} 올해 ${used}일 사용 · 이 건까지 ${after}일 (남은 ${TRIP_LIMIT - after}일)</span>`;
   }
   function resetTripForm() {
-    ['trip-id', 'trip-start', 'trip-end', 'trip-purpose', 'trip-plan', 'trip-report'].forEach(id => $(id).value = '');
+    ['trip-id', 'trip-start', 'trip-end', 'trip-purpose', 'trip-plan'].forEach(id => $(id).value = '');
+    $('trip-report-chk').checked = false; S.editReportDate = '';
     $('trip-form-title').textContent = '🧳 체험학습 등록';
     updateDueHint();
   }
   function editTrip(id) {
     const t = S.trips.find(x => x.id === id); if (!t) return;
     $('trip-id').value = t.id; $('trip-name').value = t.name; $('trip-start').value = t.start; $('trip-end').value = t.end;
-    $('trip-purpose').value = t.purpose || ''; $('trip-plan').value = t.planDate || ''; $('trip-report').value = t.reportDate || '';
+    $('trip-purpose').value = t.purpose || ''; $('trip-plan').value = t.planDate || '';
+    $('trip-report-chk').checked = !!t.reportDate; S.editReportDate = t.reportDate || '';
     $('trip-form-title').textContent = '✏️ ' + t.name + ' 체험학습 수정';
     updateDueHint(); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -895,7 +933,8 @@
   }
   function submitTrip() {
     const trip = { id: $('trip-id').value, name: $('trip-name').value, start: $('trip-start').value, end: $('trip-end').value,
-                   purpose: $('trip-purpose').value, planDate: $('trip-plan').value, reportDate: $('trip-report').value };
+                   purpose: $('trip-purpose').value, planDate: $('trip-plan').value,
+                   reportDate: !$('trip-report-chk').checked ? '' : (S.editReportDate || reportMarkDate(S.lastDue)) };
     const btn = $('trip-save-btn'); btn.textContent = '저장 중...'; btn.disabled = true;
     call('saveFieldTrip', trip).then(res => {
       btn.textContent = '체험학습 저장'; btn.disabled = false;
@@ -943,8 +982,9 @@
         <div class="top2"><div class="who">${esc(t.name)}<small>${t.no ? t.no + '번' : ''}</small></div><div class="hint" style="margin:0">수업일 ${t.schoolDays}일</div></div>
         <div class="meta">${t.start} ~ ${t.end}${t.purpose ? ' · ' + esc(t.purpose) : ''}</div>
         <div class="st"><span style="color:#aaa">계획서</span> <span class="lv-${t.planLevel}">${esc(t.planStatus)}</span><br>
-          <span style="color:#aaa">보고서</span> <span class="lv-${t.reportLevel}">${esc(t.reportStatus)}</span></div>
+          <span style="color:#aaa">보고서</span> <span class="lv-${t.reportLevel}">${esc(t.reportStatus)}</span><span class="due-mini">· 마감 ${dueLabel(t.reportDue)}</span></div>
         <div class="row" style="justify-content:flex-end;margin-top:8px">
+          <label class="chk" style="margin-right:auto"><input type="checkbox" ${t.reportDate ? 'checked' : ''} onchange="toggleTripReport('${esc(t.id)}', this)"> 보고서 제출</label>
           <button class="btn sm" onclick="editTrip('${esc(t.id)}')">수정</button>
           <button class="btn sm" onclick="removeTrip('${esc(t.id)}')">삭제</button></div>
       </div>`).join('');
@@ -987,7 +1027,8 @@
       h += trips.map(t => `<div class="tcard"><div class="top2"><div class="who">${esc(t.name)}</div><div class="lv-bad" style="font-size:13px">${esc(t.lack)} 없음</div></div>
         <div class="meta">${t.start.substring(5)} ~ ${t.end.substring(5)}${t.purpose ? ' · ' + esc(t.purpose) : ''}</div>
         <div class="st"><span style="color:#aaa">계획서</span> <span class="lv-${t.planLevel}">${esc(t.planStatus)}</span><br>
-        <span style="color:#aaa">보고서</span> <span class="lv-${t.reportLevel}">${esc(t.reportStatus)}</span></div></div>`).join('');
+        <span style="color:#aaa">보고서</span> <span class="lv-${t.reportLevel}">${esc(t.reportStatus)}</span></div>
+        ${t.lack.indexOf('보고서') !== -1 ? `<div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sm primary" onclick="docTripReport('${esc(t.id)}', this)">보고서 받음</button></div>` : ''}</div>`).join('');
       h += '<div class="row"><button class="btn primary" onclick="docTripToMsg()">✉️ 체험학습 문자 문구 만들기</button></div>' +
            '<div class="hint">날짜는 🧳 체험학습 탭에서 수정 버튼으로 입력하세요.</div>';
     }
@@ -997,6 +1038,19 @@
     const it = docData.items[idx]; if (!it) return;
     rhPending = { tab: 'att', name: it.name, date: it.date, type: it.status || '결석' };
     go('msg');
+  }
+  function docTripReport(id, btn) {
+    btn.disabled = true; btn.textContent = '저장 중...';
+    const keep = docData;
+    setTripReport(id, true).then(() => {
+      docData = keep;
+      docData.trips = docData.trips.map(t => {
+        if (t.id !== id) return t;
+        const lack = t.lack.split(' · ').filter(x => x !== '보고서');
+        return lack.length ? Object.assign({}, t, { lack: lack.join(' · '), reportStatus: '✅ 제출 완료', reportLevel: 'ok' }) : null;
+      }).filter(Boolean);
+      renderDocList(); toast('보고서 제출로 표시했어요 ✓');
+    }).catch(e => { btn.disabled = false; btn.textContent = '보고서 받음'; alertBox('저장 실패 😢 : ' + e.message); });
   }
   function docTripToMsg() { rhPending = { tab: 'check' }; go('msg'); }
   function doMarkDoc(idx, btn) {
@@ -1200,6 +1254,7 @@
   }
   function rhMarkReport(id, dateStr) {
     busy(true, '저장 중…');
+    if (dateStr) { const t = RH.trips.find(x => x.id === id); dateStr = reportMarkDate(t && t.reportDue); }
     call('markTripReport', id, dateStr).then(res => {
       busy(false);
       if (!res.ok) { alertBox(res.message); return; }
